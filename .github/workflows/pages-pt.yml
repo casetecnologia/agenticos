@@ -1,0 +1,61 @@
+name: Páginas pt-BR (fork não oficial)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**/*.pt.md"
+      - "docs/assets/**"
+      - "docs/arcade/**"
+      - "docs/examples/**"
+      - "CHANGELOG.pt.md"
+      - "llms.pt.txt"
+      - "pt-br/**"
+      - "overrides/**"
+      - "scripts/pt/**"
+      - "mkdocs.pt.yml"
+      - "requirements-pt.txt"
+      - ".github/workflows/pages-pt.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-pt
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'RoneyAtCase/agenticos'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-pt.txt
+      - name: Instalar dependências do build pt
+        run: pip install -r requirements-pt.txt
+      - name: Montar árvore só-pt (_pt_src)
+        run: python scripts/pt/preparar_site_pt.py
+      - name: Build estrito
+        run: mkdocs build --strict -f mkdocs.pt.yml
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _pt_site
+
+  deploy:
+    if: github.repository == 'RoneyAtCase/agenticos'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
