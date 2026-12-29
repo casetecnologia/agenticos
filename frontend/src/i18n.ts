@@ -60,7 +60,7 @@ export function getLocaleLabel(locale: Locale): string {
     tr: "Türkçe",
     fr: "Français",
     nl: "Nederlands",
-    pt: "Português",
+    pt: "Português (Brasil)",
     uk: "Українська",
     // i18n-exempt: invariant native language autonym, as with the other language names.
     vi: "Tiếng Việt",
