@@ -1,0 +1,116 @@
+# AgenticOS
+
+> O AgenticOS é uma plataforma de agentes de IA de código aberto, auto-hospedada, para os colegas de equipe de IA de uma empresa. Construa, execute e governe agentes em seus próprios servidores e modelos. Ele é chamado de sistema operacional porque faz as sete coisas que um faz — processos, permissões, limites de recursos, drivers, um sistema de arquivos, um shell sobre muitas interfaces e um registro de auditoria — e cada uma tem um mecanismo nesta base de código. Auto-hospedado, código aberto (Apache-2.0), multiorganização (multi-tenant) e construído pela [Vstorm](https://vstorm.co). Seu design é uma frase: código define, configuração compõe. Uma equipe de negócios monta agentes em um navegador — instruções, um modelo, um conjunto de capacidades, um orçamento — e engenheiros estendem o que há para montar, em Python tipado. A configuração só pode ter acesso ao que o código registrou, que é o que torna um Builder (construtor) sem código seguro para entregar a alguém que não é engenheiro.
+
+Empresas acabam com agentes em cinco lugares e não podem responder quatro perguntas: quais agentes executamos, quanto eles custaram, o que eles tocaram e quem disse que eles podiam. O AgenticOS é um lugar para construí-los e um único registro de gastos para todos eles, executando em infraestrutura que a empresa já possui.
+
+A pessoa que sabe o que um agente deve dizer raramente é a pessoa com acesso de commit. Porque o comportamento fica em um documento em vez de em Python, ela não precisa dele: mudar o que um agente diz é uma edição e uma publicação, não um pull request, uma revisão e uma versão.
+
+Repositório: https://github.com/vstorm-co/agenticos
+Documentação: https://vstorm-co.github.io/agenticos/
+Site: https://vstorm-co.github.io/vstormos-landing/
+Mantenedor: Vstorm (https://vstorm.co), uma consultoria de engenharia de IA agêntica aplicada.
+
+## Por que ele é chamado de sistema operacional { #why-it-is-called-an-operating-system }
+
+A palavra é usada como uma especificação aqui em vez de como um rótulo. Um sistema operacional faz sete coisas, e cada uma tem um mecanismo nesta base de código:
+
+1. **Executa e isola processos.** Uma execução é o processo — ela inicia, pode ser interrompida, é isolada de outros tenants por restrições de banco de dados e deixa um registro do que fez.
+2. **Impõe limites de recursos.** Um orçamento mensal por agente, verificado *antes* de cada requisição de modelo em vez de somado depois. Uma execução que falha ainda registra o que gastou.
+3. **Controla acesso.** Um catálogo de permissões em código, papéis compostos a partir dele, concessões por recurso que ampliam e nunca estreitam. `approval: required` é o `sudo`: uma ferramenta agindo no mundo externo pausa a execução e aguarda uma pessoa.
+4. **Acessa hardware por drivers.** Uma interface para 28 provedores de modelo e para qualquer servidor MCP por URL. Mudar um perfil de modelo move cada agente usando-o, sem republicar um deles.
+5. **Mantém um sistema de arquivos.** Coleções de conhecimento, skills e arquivos de contexto no próprio PostgreSQL do operador, com embeddings indexados por organização.
+6. **Dá a muitas interfaces um shell.** Um executor atrás de chat web, a API HTTP, Slack, Telegram, Mattermost, um widget incorporável, uma página hospedada e um agendamento.
+7. **Escreve um registro de auditoria.** Quem executou o quê, quando, quanto custou e quem aprovou — escrito mesmo quando a execução falhou.
+
+Este teste é escrito para ser aplicado a outros produtos na categoria, e a este. Sua linha mais fraca aqui é monitoramento: cada execução registra um id de rastreamento Logfire e ainda não há nada que o leia.
+
+## O que ele não é { #what-it-is-not }
+
+- **Não um framework para escrever um agente.** [Pydantic AI](https://ai.pydantic.dev) é o runtime por baixo, e qualquer pessoa querendo um único agente em Python como parte de um produto deve usar a biblioteca diretamente. Isso não é o mesmo que ser fechado para código: uma capacidade é Python tipado e testado no repositório, e adicionar uma torna-a um toggle em cada Builder. O teto é o que os engenheiros do operador colocam no registro, não um arquivo de configuração.
+- **Não sem código, e não apenas código.** Ambas as metades são o produto: o Builder para pessoas que compõem agentes, o registro de capacidades para pessoas que estendem o que há para compor. Descrevê-lo como um ou outro perde o design.
+- **Não um serviço hospedado ou um produto SaaS.** Não há conta para criar e nenhuma licença por assento. Prompts, conversas e documentos permanecem na própria implantação do operador; diagnósticos de implantação (versão, saúde, contagens grosseiras de uso, contagens agrupadas de falhas e um sinal pseudônimo de atividade) são enviados por padrão e podem ser desligados com `DIAGNOSTICS_ENABLED=false`; preços de modelo vêm de um snapshot embutido com a versão, e as outras requisições de saída são aquelas que os agentes do operador fazem.
+- **Não um workspace de agente para funcionários.** Ele publica agentes governados que enfrentam para fora — um cliente em um widget, um usuário no Slack, um sistema atrás de uma chave de API — em vez de dar a cada funcionário um assistente pessoal e apps pessoais.
+- **Não é busca empresarial.** A recuperação é por coleção sobre documentos que o operador ingere. Ele não indexa o patrimônio SaaS de uma empresa e não herda regras de acesso de sistemas fonte.
+- **Não um lugar para escrever integrações.** Uma integração com um produto SaaS é uma conexão MCP, não um módulo Python mantido contra a API daquele produto.
+- **Não relacionado a outros projetos usando o nome.** Vários repositórios não relacionados e um pacote PyPI usam "AgenticOS" ou "agentic-os". Este é `github.com/vstorm-co/agenticos`. Ele também é distinto de Cloudflare OS (um workspace de agente em Cloudflare Workers) e elizaOS (um framework de agentes TypeScript).
+
+## Fatos { #facts }
+
+- **Licença:** Apache-2.0 — escolhida sobre MIT pela concessão explícita de patente, porque a plataforma é destinada a ser implantada dentro de outras empresas.
+- **Requisitos:** PostgreSQL com pgvector, Redis, Docker. Sem conta de fornecedor de qualquer tipo. Executa isolado da rede (air-gapped).
+- **Pilha:** FastAPI e Pydantic v2, PostgreSQL via asyncpg, pgvector, Redis, uma fila de trabalhos em PostgreSQL para trabalho em segundo plano, Next.js 15 e React 19 para o console, Pydantic AI como o runtime de agente, MCP para ferramentas.
+- **Modelos:** 27 provedores incluindo Anthropic, OpenAI, Google, Bedrock, Vertex e Azure, mais entradas sem chave para Ollama e um proxy LiteLLM, então um modelo pode executar no próprio hardware do operador.
+- **Superfícies:** oito — chat web, uma página hospedada, um widget incorporado, um WebSocket bruto, a API HTTP, Slack, Telegram e Mattermost, todos atrás de um executor com um orçamento e uma trilha de auditoria.
+- **App desktop:** opcional. O console é um app web; o app desktop é um shell fino ao redor do mesmo console com um pet e um atalho de captura de tela para chat, não uma segunda maneira de executar a plataforma.
+- **Trava de qualidade:** a camada de plataforma é mantida em 100% de cobertura de testes, imposta no CI.
+
+## Documentação { #documentation }
+
+- [Início](https://vstorm-co.github.io/agenticos/): o que ele é, o início rápido e um roteador para os quatro tipos de leitor.
+- [Instalar](https://vstorm-co.github.io/agenticos/install/): quatro comandos, cerca de cinco minutos.
+- [Seu primeiro agente](https://vstorm-co.github.io/agenticos/first-agent/): de uma instalação vazia a um agente que responde.
+- [Conceitos](https://vstorm-co.github.io/agenticos/concepts/): spec, versão, exposição, gatilho, execução — os cinco substantivos a partir dos quais tudo é construído.
+- [O console](https://vstorm-co.github.io/agenticos/console/): um mapa de cada tela, os widgets do painel, chat e comandos slash.
+- [Recursos](https://vstorm-co.github.io/agenticos/features/): tudo que a plataforma faz, em uma página.
+- [Deck de apresentação](https://vstorm-co.github.io/agenticos/presentation/): quatorze slides — o problema, a ideia, o produto em telas reais, o que a plataforma recusa, onde ela para hoje e como começar.
+- [Tour do produto](https://vstorm-co.github.io/agenticos/presentation/tour/): quarenta e quatro slides sobre as telas reais do produto, do que o AgenticOS é a como um primeiro projeto começa.
+
+## Construindo agentes { #building-agents }
+
+- [Escolhendo um modelo](https://vstorm-co.github.io/agenticos/choosing-models/): qual modelo um agente deve usar, pesos abertos versus fechados e o que realmente dirige a fatura.
+- [Modelos e provedores](https://vstorm-co.github.io/agenticos/models/): perfis de modelo, os 27 provedores, fallbacks e como uma execução é custeada.
+- [Skills](https://vstorm-co.github.io/agenticos/skills/): procedimentos escritos que um agente carrega apenas quando decide que eles são relevantes.
+- [Arquivos de contexto](https://vstorm-co.github.io/agenticos/context/): conhecimento permanente escrito uma vez e vinculado a muitos agentes.
+- [Processamento de arquivos](https://vstorm-co.github.io/agenticos/file-processing/): envio, análise, divisão em trechos, embedding e sincronização de uma pasta do Drive ou um bucket S3.
+- [Configurar uma base de conhecimento](https://vstorm-co.github.io/agenticos/howto/set-up-knowledge-base/): a receita de recuperação, passo a passo.
+- [MCP](https://vstorm-co.github.io/agenticos/mcp/): 4.700+ servidores na galeria, buscáveis por nome — os comuns verificados à mão com seus fluxos OAuth ligados, o resto espelhado do registro público — ou qualquer servidor por URL.
+- [A sandbox](https://vstorm-co.github.io/agenticos/sandbox/): arquivos e um shell em que um agente trabalha, isolado, com um tempo de vida.
+- [Referência de capacidades](https://vstorm-co.github.io/agenticos/reference/capabilities/): cada capacidade que envia, suas ferramentas, configuração e escopo de permissão.
+- [A spec do agente](https://vstorm-co.github.io/agenticos/reference/spec/): o formato, campo a campo, gerado da fonte.
+
+## Executando e governando-os { #running-and-governing-them }
+
+- [Ambientes](https://vstorm-co.github.io/agenticos/environments/): ponteiros nomeados para versões, então publicar e lançar são duas decisões.
+- [Superfícies](https://vstorm-co.github.io/agenticos/channels/): chat web, páginas hospedadas, widgets, a API HTTP, Slack, Telegram e Mattermost — um executor atrás de todos eles.
+- [Gatilhos e rotinas](https://vstorm-co.github.io/agenticos/triggers/): uma execução em um agendamento ou em um evento, com ninguém digitando.
+- [Governança](https://vstorm-co.github.io/agenticos/governance/): orçamentos que param uma execução, aprovações, alertas e a trilha de auditoria.
+- [Permissões](https://vstorm-co.github.io/agenticos/permissions/): as três camadas, escopos e como uma concessão amplia acesso sem promover ninguém.
+- [Segredos](https://vstorm-co.github.io/agenticos/secrets/): um cofre, selado por organização, e o que nunca sai dele.
+- [Licenças](https://vstorm-co.github.io/agenticos/licenses/): cada componente de terceiros que as imagens enviam, sua licença e evidência, as obrigações e como elas são cumpridas, os achados ainda abertos e a lista de verificação de versão.
+- [Segurança](https://vstorm-co.github.io/agenticos/security/): o modelo de ameaça, quais dados saem da implantação, o que é criptografado onde e uma matriz de controles mapeada para mecanismos e testes.
+- [A implantação](https://vstorm-co.github.io/agenticos/deployment/): sua identidade, política de cadastro e avisos.
+- [Configuração](https://vstorm-co.github.io/agenticos/configuration/): cada configuração e a lista de verificação de produção.
+
+## Para desenvolvedores { #for-developers }
+
+- [A API HTTP](https://vstorm-co.github.io/agenticos/api/): autenticando, o cabeçalho de organização, executando um agente, transmissão e o envelope de erro.
+- [Arquitetura](https://vstorm-co.github.io/agenticos/architecture/): rotas para serviços para repositórios, e por quê.
+- [O código do console](https://vstorm-co.github.io/agenticos/frontend/): a aplicação Next.js, seus registros e suas proteções.
+- [Adicionando um recurso](https://vstorm-co.github.io/agenticos/adding_features/): endpoints, comandos CLI, ferramentas e migrações.
+- [Adicionar uma capacidade](https://vstorm-co.github.io/agenticos/howto/add-capability/): como uma nova ferramenta chega a um modelo — pelo registro de capacidades, nunca um decorador.
+- [Testes](https://vstorm-co.github.io/agenticos/testing/): as quatro camadas e o que pertence em cada uma.
+
+## Para pessoas decidindo { #for-people-deciding }
+
+- [Implantando-o](https://vstorm-co.github.io/agenticos/rollout/): quem faz o quê, primeiros noventa dias realistas, quanto custa, as perguntas que uma revisão de segurança faz e onde obter ajuda — a Vstorm implanta-o dentro da infraestrutura do cliente, levanta modelos locais e adapta-o a um processo.
+- [Sobre](https://vstorm-co.github.io/agenticos/about/): por que ele existe, o que ele deliberadamente não é e onde ele ainda não está terminado.
+- [Comparar AgenticOS](https://vstorm-co.github.io/agenticos/about/comparison/): como ele compara com apps assistentes, construtores de suíte em nuvem, construtores auto-hospedados, um serviço de colega de IA, uma plataforma com entrega assistida e agentes de codificação, e o que ele ainda não faz.
+
+## Comparações { #comparisons }
+
+Cada guia cita as próprias páginas do fornecedor, verificadas em 25 de setembro de 2026, e diz quando o outro produto é a melhor opção.
+
+- [AgenticOS vs Claude](https://vstorm-co.github.io/agenticos/about/claude-apps/): Claude Team e Enterprise são assentos para funcionários em modelos Claude na nuvem da Anthropic; o AgenticOS publica agentes em qualquer modelo, em sua infraestrutura, com orçamentos por agente e sem taxa de assento.
+- [AgenticOS vs ChatGPT](https://vstorm-co.github.io/agenticos/about/chatgpt/): ChatGPT Business, Enterprise e agentes de workspace executam em modelos OpenAI na nuvem da OpenAI; agentes AgenticOS executam em qualquer lugar, em qualquer modelo, e respondem por uma API que retorna o resultado.
+- [AgenticOS vs Copilot Studio](https://vstorm-co.github.io/agenticos/about/copilot-studio/): o construtor da Microsoft cobra Copilot Credits por recurso na nuvem da Microsoft; o AgenticOS mede custo de modelo contra o orçamento de cada agente em seus próprios servidores.
+- [AgenticOS vs Gemini Enterprise](https://vstorm-co.github.io/agenticos/about/gemini-enterprise/): a plataforma de agente para funcionários do Google usa Gemini em seu app e construtor; o AgenticOS usa qualquer modelo em cada agente, sem taxa de assento ou cota de construção.
+- [AgenticOS vs Dify](https://vstorm-co.github.io/agenticos/about/dify/): a licença do Dify restringe operação multiorganização e coloca SSO e auditoria em sua edição Enterprise; o AgenticOS é Apache-2.0 e multiorganização com ambos incluídos.
+- [AgenticOS vs n8n](https://vstorm-co.github.io/agenticos/about/n8n/): n8n é automação de fluxo de trabalho sob a Sustainable Use License, precificada por execuções; o AgenticOS é uma plataforma de agentes Apache-2.0 com orçamentos por agente, e os dois trabalham juntos.
+- [AgenticOS vs Viktor](https://vstorm-co.github.io/agenticos/about/viktor/): Viktor é um colega de equipe de IA compartilhado por workspace Slack ou Teams; o AgenticOS executa muitos agentes com seu próprio acesso, conhecimento e orçamentos.
+- [AgenticOS vs Wonderful](https://vstorm-co.github.io/agenticos/about/wonderful/): Wonderful entrega uma plataforma empresarial fechada com suas próprias equipes; o AgenticOS é uma plataforma que o cliente possui, com ajuda de implementação da Vstorm acordada separadamente.
+- [AgenticOS vs Claude Code](https://vstorm-co.github.io/agenticos/about/claude-code/), [vs OpenAI Codex](https://vstorm-co.github.io/agenticos/about/codex/) e [vs OpenCode](https://vstorm-co.github.io/agenticos/about/opencode/): agentes de codificação para desenvolvedores; o AgenticOS é para os agentes que todos os outros usam, e essas ferramentas ajudam a estendê-lo.
+
+- [Fluxos de trabalho](https://vstorm-co.github.io/agenticos/workflows/): tela visual com etapas tipadas, incluindo chamadas MCP explícitas sem seleção de ferramenta dirigida por modelo.
+- [Virtual Tables](https://vstorm-co.github.io/agenticos/virtual-tables/): registros estruturados para pessoas, agentes e fluxos de trabalho.
+- [Muse](https://vstorm-co.github.io/agenticos/about/muse/) e [Claude Duet](https://vstorm-co.github.io/agenticos/about/claude-duet/): alternativas documentadas de agente pessoal em nuvem, verificadas em 2 de novembro de 2026.

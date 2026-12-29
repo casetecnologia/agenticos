@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operações do pátio</title>
+<style>
+  :root { --ink:#17151f; --dim:#6b6880; --line:#ebe9f2; --violet:#4f3fd9; --mint:#5fc4a8; --sun:#ff955f; --deep:#1d1931; --paper:#f8f7fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 Inter, system-ui, sans-serif; color:var(--ink); background:var(--paper); }
+  main { max-width:1180px; margin:0 auto; padding:28px 24px; display:grid; gap:18px; }
+  .top { background:var(--deep); color:#fff; border-radius:18px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .top h1 { margin:0; font-size:26px; } .top .dim { color:#b9b3e8; }
+  .kpis { display:flex; gap:28px; } .kpis b { display:block; font-size:26px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; }
+  h2 { margin:0 0 10px; font-size:15px; }
+  .dim { color:var(--dim); }
+  .yard { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); }
+  .ok { color:#16825d; font-weight:600; } .late { color:#c2410c; font-weight:600; }
+  .chip { display:inline-block; border-radius:999px; padding:2px 9px; font-size:12px; font-weight:600; background:#fff1e8; color:#b4501a; }
+  .wide { grid-column: span 2; }
+</style>
+</head>
+<body>
+<main>
+  <section class="top">
+    <div><h1>Operações do pátio</h1><div class="dim">Relatório da manhã · sábado, 13 de dezembro · pronto às 06:59</div></div>
+    <div class="kpis"><div><b>840 t</b><span class="dim">expedidas nesta semana</span></div><div><b>96%</b><span class="dim">coletas no prazo</span></div><div><b>2</b><span class="dim">tarefas atrasadas</span></div></div>
+  </section>
+  <section class="grid">
+    <div class="card wide">
+      <h2>Tonelagem por mês</h2>
+      <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="Tonelagem subindo para 840 toneladas em dezembro">
+        <g fill="#c7b8ff"><rect x="40" y="120" width="60" height="60" rx="6"/><rect x="130" y="104" width="60" height="76" rx="6"/><rect x="220" y="96" width="60" height="84" rx="6"/><rect x="310" y="88" width="60" height="92" rx="6"/><rect x="400" y="66" width="60" height="114" rx="6"/></g>
+        <rect x="490" y="30" width="60" height="150" rx="6" fill="#4f3fd9"/>
+        <g fill="#6b6880" font-size="11"><text x="56" y="196">jul</text><text x="146" y="196">ago</text><text x="236" y="196">set</text><text x="326" y="196">out</text><text x="416" y="196">nov</text><text x="506" y="196">dez</text></g>
+        <text x="492" y="22" font-size="12" font-weight="600" fill="#17151f">840 t</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h2>Atrasados</h2>
+      <div class="yard"><span>Levantamento do local · Harbor St.</span><span class="late">3 dias de atraso</span></div>
+      <div class="yard"><span>Inspeção do telhado · Unidade 7</span><span class="late">1 dia de atraso</span></div>
+      <p class="dim">A Construção pediu uma nova data às duas equipes; respostas até as 10:00.</p>
+    </div>
+    <div class="card">
+      <h2>Pátios</h2>
+      <div class="yard"><span>Pátio norte</span><span class="ok">412 t · conforme o plano</span></div>
+      <div class="yard"><span>Pátio do porto</span><span class="ok">286 t · conforme o plano</span></div>
+      <div class="yard"><span>Riverside</span><span>142 t · <span class="chip">guindaste parado há 2h</span></span></div>
+    </div>
+    <div class="card">
+      <h2>Coletas de hoje</h2>
+      <div class="yard"><span>#4821 · Kestrel Foods</span><span class="ok">remarcada para 12:30</span></div>
+      <div class="yard"><span>#4826 · Polar Outfitters</span><span>14:00</span></div>
+      <div class="yard"><span>#4830 · Maple &amp; Stone</span><span>16:30</span></div>
+    </div>
+    <div class="card">
+      <h2>Durante a noite</h2>
+      <div class="yard"><span>22:00</span><span>12 faturas verificadas</span></div>
+      <div class="yard"><span>02:04</span><span>Solicitação de desconto da Aster sinalizada</span></div>
+      <div class="yard"><span>06:59</span><span>Relatórios da manhã prontos</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

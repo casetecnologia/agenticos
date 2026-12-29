@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Tetris de Contexto - Fliperama do Amigo</title>
+    <meta
+      name="description"
+      content="Empilhe instruções, documentos e memórias. Limpe linhas para responder a tarefas. Tente não se afogar em logs verbosos."
+    />
+    <link rel="icon" href="../assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&amp;family=Inter:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="arcade.css" />
+    <link rel="stylesheet" href="new-cabinets.css" />
+  </head>
+  <body>
+    <main class="arc-page is-game cabinet" data-cabinet="context">
+      <header class="arc-top">
+        <img class="arc-mark" src="../assets/amigo.svg" alt="" />
+        <h1 class="arc-title">Tetris de Contexto</h1>
+        <a class="arc-back" href="./" aria-label="Voltar ao fliperama"
+          >←<span class="label"> o fliperama</span></a
+        >
+        <p class="arc-eyebrow">Fliperama do Amigo</p>
+        <button class="arc-fs" id="pause" disabled>Pausar</button
+        ><button class="arc-fs" id="sound">Som ligado</button
+        ><button class="arc-fs" id="fs">Tela cheia</button>
+      </header>
+      <div class="cabinet-layout context-layout">
+        <section class="cabinet-main" id="screen">
+          <div class="meters">
+            <div class="meter">
+              <span>Pontos</span><strong id="score">0</strong>
+            </div>
+            <div class="meter">
+              <span>Linhas</span><strong id="lines">0</strong>
+            </div>
+            <div class="meter">
+              <span>Tarefas</span><strong id="tasks">0</strong
+              ><small class="task-progress"
+                >Próxima tarefa<span id="taskInstruction"> · I 0/4</span
+                ><span id="taskDocument"> · D 0/4</span
+                ><span id="taskMemory"> · M 0/4</span></small
+              >
+            </div>
+          </div>
+          <div class="context-field">
+            <canvas
+              class="context-canvas"
+              id="game"
+              width="300"
+              height="540"
+              aria-label="Janela de contexto: dez colunas e dezoito linhas de blocos caindo"
+            ></canvas>
+          </div>
+          <div class="context-controls" aria-label="Controles dos blocos">
+            <button class="arc-btn" data-control="left" aria-label="Mover para a esquerda">
+              ←</button
+            ><button
+              class="arc-btn"
+              data-control="rotate"
+              aria-label="Girar o bloco"
+            >
+              ↻</button
+            ><button
+              class="arc-btn"
+              data-control="right"
+              aria-label="Mover para a direita"
+            >
+              →</button
+            ><button class="arc-btn" data-control="down" aria-label="Mover para baixo">
+              ↓</button
+            ><button class="arc-btn is-primary" data-control="drop">
+              SOLTAR
+            </button>
+            <button
+              class="arc-btn"
+              data-control="discard"
+              aria-label="Descartar o bloco que está caindo"
+            >
+              X · 3
+            </button>
+          </div>
+          <div class="arc-overlay" id="overlay">
+            <p class="arc-reason">Janela: 180 células</p>
+            <h2>Tetris de Contexto</h2>
+            <p>
+              Limpe linhas completas para coletar o conteúdo delas. Junte 4 instruções, 4
+              documentos e 4 memórias para responder a uma tarefa. Ruído ocupa espaço, mas
+              não rende contexto. Blocos de ferramenta, MCP e skill ativam bônus quando
+              você coleta quatro. Escolha um provedor e comece.
+            </p>
+            <p class="arc-hint" id="perkLine"></p>
+            <button class="arc-btn is-primary" id="start">
+              Abrir a janela de contexto
+            </button>
+            <p class="arc-hint">
+              ← → mover · ↑ girar · ↓ descida suave · Espaço soltar · X descartar
+            </p>
+          </div>
+          <div class="arc-paused" id="paused" hidden>
+            <h3>Pausado</h3>
+            <button class="arc-btn" id="resume">Continuar</button>
+          </div>
+        </section>
+        <aside class="cabinet-sidebar">
+          <section class="side-panel provider-panel">
+            <h3>Provedor de LLM <span>escolha antes da execução</span></h3>
+            <div class="providers">
+              <button data-provider="openai">OpenAI</button
+              ><button data-provider="anthropic">Anthropic</button
+              ><button data-provider="qwen">Qwen</button
+              ><button data-provider="deepseek">DeepSeek</button>
+            </div>
+            <p id="providerPerk"></p>
+            <p class="balance-note">Estatísticas fictícias do fliperama, sem chamadas de API.</p>
+          </section>
+          <section class="side-panel next-panel">
+            <h3>Contexto chegando</h3>
+            <div class="next-piece">
+              <canvas
+                id="next"
+                width="96"
+                height="64"
+                aria-label="Próximo bloco"
+              ></canvas
+              ><span id="nextName"></span>
+            </div>
+            <p id="currentName"></p>
+            <button class="arc-btn" id="discard">Descartar [X]</button>
+          </section>
+          <section class="side-panel inventory-panel">
+            <h3>Inventário do agente</h3>
+            <div class="context-legend">
+              <div>
+                <i style="--block: #eac05c"></i>I · Instruções<b
+                  id="instruction"
+                  >0 / 4</b
+                >
+              </div>
+              <div>
+                <i style="--block: #54b6ce"></i>D · Documentos / RAG<b id="document"
+                  >0 / 4</b
+                >
+              </div>
+              <div>
+                <i style="--block: #b587d5"></i>M · Memória<b id="memory"
+                  >0 / 4</b
+                >
+              </div>
+              <div>
+                <i style="--block: #70c99b"></i>T · Busca na web<b id="tool"
+                  >0 / 4</b
+                >
+              </div>
+              <div>
+                <i style="--block: #819af3"></i>↔ · GitHub MCP<b id="mcp"
+                  >0 / 4</b
+                >
+              </div>
+              <div>
+                <i style="--block: #ef9670"></i>S · Compactação<b id="skill"
+                  >0 / 4</b
+                >
+              </div>
+            </div>
+            <p class="inventory-hint">
+              4 I + 4 D + 4 M → responder (+600)<br />4 T → busca (+250)<br />4
+              MCP → +1 descarte<br />4 S → tempo lento (15s)<br />× Logs → ruído,
+              sem recompensa
+            </p>
+          </section>
+          <section class="side-panel report-panel">
+            <p class="dispatch" id="message" role="status"></p>
+            <p id="best"></p>
+          </section>
+        </aside>
+      </div>
+      <div class="cabinet-status">
+        <span id="activeLoadout"></span
+        ><span>P pausar · R reiniciar · F tela cheia</span>
+      </div>
+    </main>
+    <script src="arcade.js"></script>
+    <script src="game-engines.js"></script>
+    <script src="new-cabinets.js"></script>
+  </body>
+</html>

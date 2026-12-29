@@ -1,0 +1,277 @@
+# AgenticOS em pt-BR — build SÓ em português do fork NÃO OFICIAL
+# RoneyAtCase/agenticos (CASE Tecnologia), publicado na raiz do GitHub Pages:
+# https://roneyatcase.github.io/agenticos/
+#
+# Não confundir com o mkdocs.yml upstream (vstorm-co/agenticos), que continua
+# intocado neste fork e publica o site oficial multilíngue. Este arquivo é
+# exclusivo da branch de publicação do fork: NÃO levar para branches de PR.
+#
+# Antes do build, scripts/pt/preparar_site_pt.py monta _pt_src/docs a partir
+# de docs/**/*.pt.md (+ assets/arcade/examples e overlays traduzidos em pt-br/).
+# Banner "não oficial" + meta noindex: overrides/main.html.
+# Locale: conteúdo pt-BR ocupando o locale `pt` (como o console do produto).
+site_name: AgenticOS
+site_description: Plataforma de agentes de IA de código aberto, hospedada na própria infraestrutura, para os colegas de IA da sua empresa.
+site_url: https://roneyatcase.github.io/agenticos/
+repo_url: https://github.com/RoneyAtCase/agenticos
+repo_name: RoneyAtCase/agenticos
+docs_dir: _pt_src/docs
+site_dir: _pt_site
+copyright: "Tradução pt-BR não oficial mantida pela CASE Tecnologia · AgenticOS © Vstorm, Apache-2.0 — em divergência, vale o original em inglês"
+exclude_docs: |
+  assets/screens/README.md
+theme:
+  name: material
+  custom_dir: overrides
+  language: pt-BR
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Mudar para o modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Mudar para o modo claro
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - navigation.indexes
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tooltips
+    - content.tabs.link
+  icon:
+    repo: fontawesome/brands/github
+extra_css:
+  - assets/extra.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+hooks:
+  - scripts/pt/hook_pt.py
+plugins:
+  - search:
+      lang: pt
+  - glightbox:
+      effect: zoom
+      touchNavigation: true
+      draggable: true
+      auto_caption: true
+      caption_position: bottom
+nav:
+  - AgenticOS: index.md
+  - Funcionalidades: features.md
+  - Casos de uso:
+      - use-cases.md
+      - Documentos e conhecimento:
+          - howto/first-document-agent.md
+          - howto/knowledge-base-assistant.md
+          - howto/llm-wiki.md
+          - howto/contract-review.md
+          - howto/document-extraction.md
+          - howto/meeting-summary.md
+      - Suporte e atendimento ao cliente:
+          - howto/support-widget.md
+          - howto/slack-handbook-assistant.md
+          - howto/support-ticket-triage.md
+          - howto/email-triage.md
+          - howto/answer-mail-with-approved-draft.md
+          - howto/onboarding-helpdesk.md
+      - Pesquisa e análise:
+          - howto/deep-research-subagents.md
+          - howto/account-research.md
+          - howto/competitor-monitoring.md
+          - howto/database-questions.md
+          - howto/csv-chart.md
+          - howto/excel-report.md
+      - Automação e equipes de agentes:
+          - howto/scheduled-report.md
+          - howto/github-issue-triage.md
+          - howto/meeting-to-tasks.md
+          - howto/specialist-team.md
+          - howto/agent-api.md
+      - Produtividade pessoal:
+          - howto/personal-assistant.md
+          - howto/notion-agent.md
+      - Conteúdo e comunicação:
+          - howto/content-repurposing.md
+          - howto/product-descriptions.md
+          - howto/translation-glossary.md
+      - Engenharia e segurança:
+          - howto/code-review.md
+          - howto/pii-guardrails.md
+  - Comparações:
+      - about/comparison.md
+      - about/claude-apps.md
+      - about/chatgpt.md
+      - about/copilot-studio.md
+      - about/gemini-enterprise.md
+      - about/dify.md
+      - about/n8n.md
+      - about/kortix.md
+      - about/lobehub.md
+      - about/onyx.md
+      - about/open-webui-librechat.md
+      - about/agno.md
+      - about/openagents.md
+      - about/openhuman.md
+      - about/diy-stack.md
+      - about/licence-terms.md
+      - about/langdock.md
+      - about/dust.md
+      - about/mistral.md
+      - about/deepset.md
+      - about/slack-agents.md
+      - about/viktor.md
+      - about/sauna.md
+      - about/openai-dots.md
+      - about/grok-bot.md
+      - about/openbot.md
+      - about/muse.md
+      - about/claude-duet.md
+      - about/openai-frontier.md
+      - about/microsoft-agent-365.md
+      - about/claude-managed-agents.md
+      - about/openclaw.md
+      - about/wonderful.md
+      - about/claude-code.md
+      - about/codex.md
+      - about/opencode.md
+  - Aprenda:
+      - learn/index.md
+      - Primeiros passos:
+          - install.md
+          - howto/first-document-agent.md
+          - first-agent.md
+          - concepts.md
+          - console.md
+          - projects.md
+          - screens.md
+      - Construa o agente:
+          - choosing-models.md
+          - models.md
+          - skills.md
+          - context.md
+          - datasets.md
+          - evals.md
+          - authoring.md
+          - knowledge-gaps.md
+          - virtual-tables.md
+          - workflows.md
+          - file-processing.md
+          - integrations.md
+          - mcp.md
+          - sandbox.md
+          - howto/remote-sandbox.md
+          - triggers.md
+      - Coloque diante das pessoas:
+          - environments.md
+          - channels.md
+          - voice.md
+          - artifacts.md
+          - desktop.md
+          - howto/macos-warning.md
+          - mobile.md
+          - rollout.md
+          - deployment.md
+          - deploy.md
+          - kubernetes.md
+          - scaling.md
+      - Mantenha sob controle:
+          - permissions.md
+          - directory.md
+          - departments.md
+          - governance.md
+          - secrets.md
+          - data-protection.md
+          - licenses.md
+          - security.md
+      - Guias práticos - receitas:
+          - howto/set-up-knowledge-base.md
+          - howto/customize-agent-prompt.md
+          - howto/configure-sync-sources.md
+          - howto/use-ratings.md
+  - Referência:
+      - api.md
+      - ml-services.md
+      - configuration.md
+      - commands.md
+      - reference/spec.md
+      - reference/capabilities.md
+      - reference/workflow-nodes.md
+      - reference/permissions.md
+      - reference/components.md
+      - reference/glossary.md
+  - Recursos:
+      - resources/index.md
+      - Desenvolvimento - contribuindo:
+          - architecture.md
+          - frontend.md
+          - patterns.md
+          - adding_features.md
+          - testing.md
+          - load-testing.md
+          - retrieval-eval.md
+          - parsing-eval.md
+          - task-queue-benchmark.md
+          - code-review.md
+          - branching.md
+          - howto/translate.md
+      - Estendendo a plataforma:
+          - howto/add-capability.md
+          - howto/add-mcp-server.md
+          - howto/operate-with-ai.md
+          - howto/add-api-endpoint.md
+          - howto/add-background-task.md
+          - howto/add-sync-connector.md
+  - Sobre:
+      - about/index.md
+      - help.md
+  - Notas de versão: release-notes.md
+
+extra:
+  social:
+    - icon: material/web
+      name: Site do AgenticOS
+      link: https://vstorm-co.github.io/vstormos-landing/
+    - icon: fontawesome/brands/github
+      link: https://github.com/vstorm-co/agenticos
