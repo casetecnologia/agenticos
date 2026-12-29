@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenticOS · figuras do README</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="figures.css">
+  <script src="figures-assets.js" defer></script>
+  <script src="marks.js" defer></script>
+  <script src="shots/shots.js"></script>
+</head>
+<body>
+<main>
+
+<section data-figure="company-architecture-diagram" style="--height: 1202px" class="arch">
+  <div class="inside">
+    <h2>Dentro da <span>sua empresa</span></h2>
+    <div class="route">
+      <ul class="origins">
+        <li><strong>Chat web</strong><p>Faça uma pergunta</p></li>
+        <li><strong>Mensageria</strong><p>Mencione um agente no Slack</p></li>
+        <li><strong>Projetos</strong><p>Compartilhe arquivos e contexto</p></li>
+        <li><strong>Aplicações</strong><p>Chame um agente pela API</p></li>
+        <li><strong>Eventos</strong><p>E-mail, issues, agendamentos</p></li>
+      </ul>
+      <article class="panel agents">
+        <img class="wordmark" src="../logo-light.svg" alt="AgenticOS" width="245" height="50">
+        <ul class="agent-list">
+          <li><img src="studio/atlas.webp" alt="">Busca de arquivos</li>
+          <li><img src="studio/nova.webp" alt="">Rascunhos de respostas</li>
+          <li><img src="studio/lumi.webp" alt="">Pesquisa</li>
+        </ul>
+        <div class="policies">
+          <h3>Controles compartilhados</h3>
+          <p>Papéis, orçamentos, regras de aprovação, barreiras de proteção e registros de atividade</p>
+        </div>
+      </article>
+    </div>
+    <ul class="infrastructure">
+      <li><img class="art" src="studio/server.webp" alt=""><strong>Seus dados</strong><p>PostgreSQL e pgvector</p></li>
+      <li><img class="art" src="studio/sandbox.webp" alt=""><strong>Sandboxes</strong><p>Workspaces isolados</p></li>
+      <li><img class="art" src="studio/guardrails.webp" alt=""><strong>Cofre</strong><p>Segredos criptografados</p></li>
+      <li><img class="art" src="studio/local.webp" alt=""><strong>Modelos locais</strong><p>Ollama ou vLLM</p></li>
+    </ul>
+  </div>
+  <aside class="outside panel dark">
+    <h2>Conexões <span>opcionais</span></h2>
+    <img class="art" src="studio/hosted.webp" alt="">
+    <ul>
+      <li><strong>Modelos hospedados</strong><p>Use sua conta no provedor.</p></li>
+      <li><strong>Ferramentas de negócio</strong><p>Conecte GitHub, Notion ou Linear via MCP.</p></li>
+      <li><strong>Fontes de documentos</strong><p>Sincronize arquivos do Google Drive, SharePoint ou S3.</p></li>
+    </ul>
+  </aside>
+</section>
+
+<section data-figure="integrations-hub" style="--height: 1331px" class="hub">
+  <div class="panel bar">
+    <h2>Modelos</h2>
+    <ul class="pills">
+      <li data-mark="openai">OpenAI</li>
+      <li data-mark="anthropic">Anthropic</li>
+      <li data-mark="google">Gemini</li>
+      <li data-mark="mistral">Mistral</li>
+      <li data-mark="azure">Azure OpenAI</li>
+      <li data-mark="bedrock">Bedrock</li>
+      <li data-mark="ollama">Ollama</li>
+    </ul>
+  </div>
+  <div class="hub-stack">
+    <article class="panel">
+      <h3>Onde as pessoas perguntam</h3>
+      <p>Chat web, widgets de site, Slack, Teams, Discord, Mattermost, Telegram e WhatsApp</p>
+    </article>
+    <article class="panel">
+      <h3>O que inicia uma execução</h3>
+      <p>Um agendamento, uma issue do GitHub, uma mensagem do Gmail ou um webhook assinado</p>
+    </article>
+  </div>
+  <div class="hub-core">
+    <img class="art" src="studio/subagents.webp" alt="">
+    <img class="wordmark" src="../logo-light.svg" alt="AgenticOS" width="245" height="50">
+    <p>Escolha quais ferramentas os agentes podem usar e quais ações precisam de aprovação.</p>
+  </div>
+  <article class="panel hub-tools">
+    <h3>Ferramentas via MCP</h3>
+    <ul>
+      <li data-mark="notion">Notion</li>
+      <li data-mark="linear">Linear</li>
+      <li data-mark="github">GitHub</li>
+      <li data-mark="gitlab">GitLab</li>
+      <li data-mark="sentry">Sentry</li>
+      <li data-mark="postgres">PostgreSQL</li>
+      <li data-mark="hubspot">HubSpot</li>
+      <li data-mark="asana">Asana</li>
+      <li data-mark="stripe">Stripe</li>
+      <li data-mark="airtable">Airtable</li>
+      <li data-mark="figma">Figma</li>
+      <li data-mark="zapier">Zapier</li>
+    </ul>
+  </article>
+  <div class="panel bar">
+    <h2>Documentos</h2>
+    <ul class="pills">
+      <li data-mark="gdrive">Google Drive</li>
+      <li data-mark="s3">S3 / MinIO</li>
+      <li data-mark="git">Git</li>
+      <li>Sites</li>
+      <li data-mark="sharepoint">SharePoint / OneDrive</li>
+      <li data-mark="dropbox">Dropbox</li>
+    </ul>
+  </div>
+</section>
+
+<section data-figure="builder-annotated" style="--height: 951px" class="annotated">
+  <div>
+    <p class="label">Builder de agentes</p>
+    <h2>Configure <span>um agente.</span></h2>
+    <ol>
+      <li><span><strong>Nome e status</strong>Verifique o rascunho ou publique uma versão.</span></li>
+      <li><span><strong>Abas</strong>Escolha ferramentas, conexões, limites e disponibilidade.</span></li>
+      <li><span><strong>Instruções</strong>Descreva a tarefa com suas próprias palavras.</span></li>
+      <li><span><strong>Modelo</strong>Escolha qual modelo responde.</span></li>
+    </ol>
+  </div>
+  <figure class="screen" data-shot="builder">
+    <img src="shots/builder.webp" width="2880" height="1582" alt="Builder de agentes com um rascunho aberto">
+  </figure>
+</section>
+
+<section data-figure="rag-pipeline" style="--height: 869px">
+  <h2>De um arquivo a <span>uma resposta com citações.</span></h2>
+  <ol class="pipeline">
+    <li>
+      <img class="art" src="studio/knowledge.webp" alt="">
+      <h3>Fontes</h3>
+      <p>Envie arquivos ou sincronize uma coleção de uma fonte como Google Drive ou SharePoint.</p>
+    </li>
+    <li>
+      <img class="art" src="studio/printer.webp" alt="">
+      <h3>Leitura</h3>
+      <p>Um parser extrai o texto. Para páginas digitalizadas, escolha um com suporte a OCR.</p>
+    </li>
+    <li>
+      <img class="art" src="studio/works.webp" alt="">
+      <h3>Divisão</h3>
+      <p>Divida o texto em trechos. Defina o tamanho e a sobreposição deles para a coleção.</p>
+    </li>
+    <li>
+      <img class="art" src="studio/local.webp" alt="">
+      <h3>Embed</h3>
+      <p>Um modelo transforma cada trecho em um vetor. O PostgreSQL o armazena com pgvector.</p>
+    </li>
+    <li>
+      <img class="art" src="studio/pip.webp" alt="">
+      <h3>Resposta</h3>
+      <p>O agente busca trechos relevantes e cita suas fontes na resposta.</p>
+    </li>
+  </ol>
+</section>
+
+<section data-figure="dashboard-annotated" style="--height: 1341px" class="annotated">
+  <div>
+    <p class="label">Dashboard</p>
+    <h2>Revise <span>a atividade da equipe.</span></h2>
+    <ol>
+      <li><span><strong>Período</strong>Escolha um período de relatório.</span></li>
+      <li><span><strong>Visão geral</strong>Verifique execuções, taxa de sucesso, gasto e usuários ativos.</span></li>
+      <li><span><strong>Execuções ao longo do tempo</strong>Identifique mudanças no volume.</span></li>
+      <li><span><strong>Resultados</strong>Veja como as execuções terminaram.</span></li>
+      <li><span><strong>Decisões pendentes</strong>Revise as solicitações de aprovação.</span></li>
+      <li><span><strong>Falhas recentes</strong>Verifique quais execuções falharam.</span></li>
+    </ol>
+    <p class="note">Dados de exemplo de uma implantação de teste</p>
+  </div>
+  <figure class="screen" data-shot="dashboard">
+    <img src="shots/dashboard.webp" width="2880" height="2300" alt="Dashboard da organização com estatísticas de execuções">
+  </figure>
+</section>
+
+<section data-figure="security-layers" style="--height: 879px">
+  <h2>Como o AgenticOS protege <span>seus dados.</span></h2>
+  <div class="columns">
+    <article class="tile panel">
+      <header><h3>Cofre</h3><img src="studio/guardrails.webp" alt=""></header>
+      <p>O cofre criptografa cada segredo com uma chave separada. Rotacione as chaves sem alterar as instruções do agente.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Sandboxes</h3><img src="studio/sandbox.webp" alt=""></header>
+      <p>Execute código em um workspace isolado. Limite o acesso à rede, o tempo de CPU e o número de processos.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Apps</h3><img src="studio/studio.webp" alt=""></header>
+      <p>Páginas publicadas executam em um frame em sandbox com uma política de segurança de conteúdo que restringe o acesso à rede.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Registro de auditoria</h3><img src="studio/printer.webp" alt=""></header>
+      <p>Exporte e verifique a trilha de auditoria. Cada organização tem sua própria cadeia de registros com hash.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Sessões e tráfego</h3><img src="studio/server.webp" alt=""></header>
+      <p>Revogue sessões e limite as requisições a páginas de login, APIs e agentes incorporados.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Higiene de dados</h3><img src="studio/knowledge.webp" alt=""></header>
+      <p>Use barreiras de proteção para mascarar dados sensíveis. Defina períodos de retenção para diferentes tipos de registros.</p>
+    </article>
+  </div>
+  <p class="note label">Você gerencia a criptografia de disco, as regras de rede e os backups, incluindo a chave do cofre.</p>
+</section>
+
+<section data-figure="first-tasks" style="--height: 1317px" class="tasks">
+  <h2>30 tutoriais para <span>sua equipe.</span></h2>
+  <div class="columns">
+    <article class="tile panel">
+      <header><h3>Documentos</h3><img src="studio/knowledge.webp" alt=""></header>
+      <ul>
+        <li>Seu primeiro agente de documentos</li>
+        <li>Respostas da biblioteca com citações</li>
+        <li>Revisão de documento com checklist</li>
+        <li>Dados de PDF para uma planilha</li>
+        <li>Decisões a partir da transcrição de uma reunião</li>
+        <li>Um wiki mantido pelo agente</li>
+      </ul>
+    </article>
+    <article class="tile panel">
+      <header><h3>Perguntas e respostas</h3><img src="studio/nova.webp" alt=""></header>
+      <ul>
+        <li>Assistente de chat do site</li>
+        <li>Triagem de solicitações do seu app</li>
+        <li>Perguntas de onboarding</li>
+        <li class="open">Respostas do manual no Slack</li>
+        <li class="open">Triagem da caixa de entrada e rascunhos de respostas</li>
+        <li class="open">Respostas de e-mail com aprovação</li>
+      </ul>
+    </article>
+    <article class="tile panel">
+      <header><h3>Pesquisa e análise</h3><img src="studio/browser_use.webp" alt=""></header>
+      <ul>
+        <li>Relatório de pesquisa com fontes</li>
+        <li>Pesquisa prévia para uma ligação</li>
+        <li>Monitoramento de mudanças em sites</li>
+        <li>Um gráfico que você pode conferir com um CSV</li>
+        <li>Relatório em Excel e apresentação de slides</li>
+        <li class="open">Perguntas ao seu banco de dados</li>
+      </ul>
+    </article>
+    <article class="tile panel">
+      <header><h3>Automação</h3><img src="studio/subagents.webp" alt=""></header>
+      <ul>
+        <li>Relatório semanal agendado</li>
+        <li>Triagem de issues do GitHub</li>
+        <li>Uma equipe de agentes especialistas</li>
+        <li>Chamadas de agente a partir do seu app</li>
+        <li class="open">De ações de reunião a tarefas aprovadas</li>
+      </ul>
+    </article>
+    <article class="tile panel">
+      <header><h3>Escrita e edição</h3><img src="studio/printer.webp" alt=""></header>
+      <ul>
+        <li>Posts para redes sociais a partir de um artigo</li>
+        <li>Descrições a partir de um catálogo de produtos</li>
+        <li>Tradução com a sua terminologia</li>
+        <li>Um assistente pessoal com memória</li>
+        <li class="open">Busca e atualizações no Notion</li>
+      </ul>
+    </article>
+    <article class="tile panel">
+      <header><h3>Revisão e mascaramento</h3><img src="studio/sandbox.webp" alt=""></header>
+      <ul>
+        <li>Revisão de código em sandbox</li>
+        <li>Mascaramento de dados pessoais em prompts e respostas</li>
+      </ul>
+    </article>
+  </div>
+  <footer class="note">
+    <span class="key">Execução de referência dos mantenedores na v0.0.504, 25 de setembro de 2026</span>
+    <span class="key open">Nenhuma execução registrada ainda</span>
+  </footer>
+</section>
+
+<section data-figure="capabilities" style="--height: 1101px">
+  <h2>Escolha o que <span>cada agente pode fazer.</span></h2>
+  <div class="columns">
+    <article class="tile panel">
+      <header><h3>Conhecimento e memória</h3><img src="studio/knowledge.webp" alt=""></header>
+      <p>Busque documentos, cite uma fonte, siga uma skill da equipe ou recupere uma conversa anterior.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Web</h3><img src="studio/browser_use.webp" alt=""></header>
+      <p>Pesquise na web, leia páginas ou use um navegador que você pode assumir quando um site precisar de você.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Arquivos, código e saída</h3><img src="studio/sandbox.webp" alt=""></header>
+      <p>Execute Python, edite arquivos, delegue código ao Codex ou Claude Code, desenhe gráficos e publique apps.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Como funciona</h3><img src="studio/subagents.webp" alt=""></header>
+      <p>Planeje o trabalho, faça uma pergunta de acompanhamento ou divida uma tarefa entre agentes especialistas.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Segurança e limites</h3><img src="studio/guardrails.webp" alt=""></header>
+      <p>Mascare dados sensíveis, limite a saída das ferramentas e gerencie conversas longas.</p>
+    </article>
+    <article class="tile panel">
+      <header><h3>Canais de chat</h3><img src="studio/channel_tools.webp" alt=""></header>
+      <p>Localize um canal de chat de um bot conectado do Slack, Mattermost ou Telegram.</p>
+    </article>
+  </div>
+  <p class="note label">Você também pode conectar ferramentas MCP ou adicionar suas próprias capacidades em Python.</p>
+</section>
+
+<section data-figure="eight-surfaces" style="--height: 780px">
+  <h2>Onde seu agente <span>pode responder.</span></h2>
+  <div class="columns routes">
+    <article class="panel">
+      <img class="art" src="studio/browser_use.webp" alt="">
+      <h3>Na web</h3>
+      <p>Use o chat web, adicione um widget ao seu site ou compartilhe uma página hospedada.</p>
+    </article>
+    <article class="panel">
+      <img class="art" src="studio/channel_tools.webp" alt="">
+      <h3>Nos chats da equipe</h3>
+      <p>Conecte Slack, Teams, Discord, Mattermost, Telegram ou WhatsApp.</p>
+    </article>
+    <article class="panel">
+      <img class="art" src="studio/sandbox.webp" alt="">
+      <h3>No seu app</h3>
+      <p>Envie uma requisição via HTTP ou transmita respostas via WebSocket.</p>
+    </article>
+  </div>
+</section>
+
+<section data-figure="model-providers" style="--height: 780px">
+  <h2>Como seu agente <span>chega a um modelo.</span></h2>
+  <div class="columns routes providers">
+    <article class="panel">
+      <img class="art" src="studio/server.webp" alt="">
+      <h3>API hospedada</h3>
+      <ul>
+        <li data-mark="openai">OpenAI</li>
+        <li data-mark="anthropic">Anthropic</li>
+        <li data-mark="google">Google Gemini</li>
+        <li data-mark="openrouter">OpenRouter</li>
+      </ul>
+    </article>
+    <article class="panel">
+      <img class="art" src="studio/pip.webp" alt="">
+      <h3>Sua assinatura</h3>
+      <ul>
+        <li data-mark="openai">ChatGPT via Codex</li>
+        <li data-mark="github">GitHub Copilot</li>
+      </ul>
+    </article>
+    <article class="panel">
+      <img class="art" src="studio/hosted.webp" alt="">
+      <h3>Seu contrato de nuvem</h3>
+      <ul>
+        <li data-mark="azure">Azure OpenAI</li>
+        <li data-mark="bedrock">AWS Bedrock</li>
+        <li data-mark="google">Google Vertex AI</li>
+      </ul>
+    </article>
+    <article class="panel">
+      <img class="art" src="studio/local.webp" alt="">
+      <h3>Seu hardware</h3>
+      <ul>
+        <li data-mark="ollama">Ollama</li>
+        <li>vLLM ou LM Studio via um endpoint compatível com OpenAI</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section data-figure="sovereignty" style="--height: 824px">
+  <h2>Você hospeda o AgenticOS. <span>Onde o modelo executa?</span></h2>
+  <div class="deployment">
+    <article class="panel">
+      <div>
+        <h3>Modelo hospedado</h3>
+        <p>Mantenha a plataforma nos seus servidores. O provedor que você escolher recebe as requisições ao modelo sob o seu contrato.</p>
+      </div>
+      <img class="art" src="studio/hosted.webp" alt="">
+    </article>
+    <article class="panel dark">
+      <div>
+        <h3>Modelo local</h3>
+        <p>Execute um modelo aberto no seu hardware com Ollama ou vLLM. Escolha também ferramentas e parsers de documentos locais.</p>
+      </div>
+      <img class="art" src="studio/local.webp" alt="">
+    </article>
+  </div>
+  <p class="note label">Verifique para onde cada ferramenta conectada envia dados, mesmo quando o modelo executa localmente.</p>
+</section>
+
+</main>
+<script>
+  // Coordinates from capture.mjs are fractions of the original viewport.
+  for (const screen of document.querySelectorAll("[data-shot]")) {
+    const { areas } = window.SHOTS[screen.dataset.shot];
+    if (areas.length !== screen.parentElement.querySelectorAll("ol li").length) {
+      throw new Error(`Contagem de anotações alterada para ${screen.dataset.shot}`);
+    }
+    for (const [index, area] of areas.entries()) {
+      const box = document.createElement("div");
+      box.className = "box";
+      box.style.cssText = `left:${area.x * 100}%;top:${area.y * 100}%;width:${area.w * 100}%;height:${area.h * 100}%`;
+      const number = document.createElement("span");
+      number.textContent = String(index + 1);
+      box.append(number);
+      screen.append(box);
+    }
+  }
+</script>
+</body>
+</html>
