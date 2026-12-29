@@ -1,54 +1,56 @@
+> **Tradução pt-BR não oficial**, mantida pela CASE Tecnologia. Projeto oficial: [vstorm-co/agenticos](https://github.com/vstorm-co/agenticos). Documentação traduzida: https://roneyatcase.github.io/agenticos/
+
 <div align="center">
 
-<img src="docs/assets/readme-banner.webp" alt="AgenticOS | AI agents for your whole company. The A-shaped mascot turns at the center of four agents on intersecting orbits." width="100%">
+<img src="docs/assets/readme-banner.webp" alt="AgenticOS | Agentes de IA para toda a sua empresa. O mascote em forma de A gira no centro de quatro agentes em órbitas que se cruzam." width="100%">
 
 <p>
-  <b>AgenticOS is an open-source AI agent platform for your whole company.</b><br>
-  Run agents on your own servers. You decide which tools and files each agent can use and which actions need approval.<br>
-  <sub>Apache-2.0 &middot; built on Pydantic AI</sub>
+  <b>O AgenticOS é uma plataforma de agentes de IA de código aberto para toda a sua empresa.</b><br>
+  Execute agentes nos seus próprios servidores. Você decide quais ferramentas e arquivos cada agente pode usar e quais ações precisam de aprovação.<br>
+  <sub>Apache-2.0 &middot; construído sobre o Pydantic AI</sub>
 </p>
 
 <p>
   <b>AgenticOS Cloud</b><br>
-  No server? We run a private one for your company, $29 per person a month.<br>
-  <a href="https://buy.stripe.com/4gMcN4awwgkZcwPelm73G00?locale=en"><img src="https://img.shields.io/badge/Get%20my%20workspace-5B3FD6?style=for-the-badge" alt="Get my workspace"></a>
+  Sem servidor? Nós executamos um privado para a sua empresa, por US$ 29 por pessoa ao mês.<br>
+  <a href="https://buy.stripe.com/4gMcN4awwgkZcwPelm73G00?locale=en"><img src="https://img.shields.io/badge/Get%20my%20workspace-5B3FD6?style=for-the-badge" alt="Quero meu workspace"></a>
 </p>
 
 <p>
-  🏆 <b>Built by Vstorm — a recipient of the 2026 Open Agentic AI Innovation Award.</b><br>Recognized by the Agentic AI Foundation for adopting AGENTS.md and integrating MCP in its open-source framework.<br><a href="https://aaif.io/blog/winners-of-the-first-aaif-annual-technical-excellence-awards">Read the AAIF announcement</a> &middot; <a href="https://vstorm.co/agentic-ai/open-agentic-ai-standards-aaif-award/">The work behind the award</a>
+  🏆 <b>Construído pela Vstorm — contemplada com o 2026 Open Agentic AI Innovation Award.</b><br>Reconhecida pela Agentic AI Foundation por adotar o AGENTS.md e integrar o MCP no seu framework de código aberto.<br><a href="https://aaif.io/blog/winners-of-the-first-aaif-annual-technical-excellence-awards">Leia o anúncio da AAIF</a> &middot; <a href="https://vstorm.co/agentic-ai/open-agentic-ai-standards-aaif-award/">O trabalho por trás do prêmio</a>
 </p>
 
 <p>
-  <a href="#-see-it-in-action">See it</a> &middot;
-  <a href="#-highlights">Highlights</a> &middot;
-  <a href="#-what-is-agenticos">What is it?</a> &middot;
-  <a href="#-quick-start">Quick start</a> &middot;
-  <a href="#run-on-your-server-open-it-anywhere">Server, desktop &amp; mobile</a> &middot;
-  <a href="#-connect-the-apps-your-team-already-uses">Integrations</a> &middot;
-  <a href="#-build-share-and-operate">Product tour</a> &middot;
-  <a href="#-find-your-path">Find your path</a> &middot;
-  <a href="#-what-ships-today">What ships</a> &middot;
-  <a href="#-frequently-asked-questions">FAQ</a> &middot;
-  <a href="https://vstorm-co.github.io/vstormos-landing/">Website</a> &middot;
-  <a href="https://vstorm-co.github.io/agenticos/presentation/">Introduction deck</a> &middot;
-  <a href="https://vstorm-co.github.io/agenticos/">Documentation</a>
+  <a href="#-veja-em-ação">Veja</a> &middot;
+  <a href="#-destaques">Destaques</a> &middot;
+  <a href="#-o-que-é-o-agenticos">O que é?</a> &middot;
+  <a href="#-primeiros-passos">Primeiros passos</a> &middot;
+  <a href="#execute-no-seu-servidor-abra-em-qualquer-lugar">Servidor, desktop e celular</a> &middot;
+  <a href="#-conecte-os-aplicativos-que-sua-equipe-já-usa">Integrações</a> &middot;
+  <a href="#-construa-compartilhe-e-opere">Tour pelo produto</a> &middot;
+  <a href="#-encontre-seu-caminho">Encontre seu caminho</a> &middot;
+  <a href="#-o-que-já-vem-pronto-hoje">O que já vem pronto</a> &middot;
+  <a href="#-perguntas-frequentes">Perguntas frequentes</a> &middot;
+  <a href="https://vstorm-co.github.io/vstormos-landing/">Site</a> &middot;
+  <a href="https://vstorm-co.github.io/agenticos/presentation/">Apresentação de introdução</a> &middot;
+  <a href="https://vstorm-co.github.io/agenticos/">Documentação</a>
 </p>
 
 <p>
-  <b>Download the app</b><br>
-  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS, Apple silicon"></a>
-  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS, Intel"></a>
-  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Download for Windows"></a>
-  <a href="#install-the-desktop-app"><img src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20AppImage-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Linux packages"></a>
-  <a href="https://apps.apple.com/app/agenticos-by-vstorm/id6841941462"><img src="https://img.shields.io/badge/App%20Store-iPhone-0D96F6?style=for-the-badge&logo=appstore&logoColor=white" alt="Download on the App Store"></a><br>
-  <sub>Install it, open it and enter your team’s workspace address. <a href="#install-the-desktop-app">Which file do I need?</a></sub>
+  <b>Baixe o aplicativo</b><br>
+  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar para macOS, Apple silicon"></a>
+  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar para macOS, Intel"></a>
+  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Baixar para Windows"></a>
+  <a href="#instale-o-aplicativo-desktop"><img src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20AppImage-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Pacotes Linux"></a>
+  <a href="https://apps.apple.com/app/agenticos-by-vstorm/id6841941462"><img src="https://img.shields.io/badge/App%20Store-iPhone-0D96F6?style=for-the-badge&logo=appstore&logoColor=white" alt="Baixar na App Store"></a><br>
+  <sub>Instale, abra e informe o endereço do workspace da sua equipe. <a href="#instale-o-aplicativo-desktop">De qual arquivo eu preciso?</a></sub>
 </p>
 
 <p>
   <a href="https://github.com/vstorm-co/agenticos/actions/workflows/ci.yml"><img src="https://github.com/vstorm-co/agenticos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/vstorm-co/agenticos/releases"><img src="https://img.shields.io/github/v/release/vstorm-co/agenticos?label=release&color=blue" alt="Release"></a>
+  <a href="https://github.com/vstorm-co/agenticos/releases"><img src="https://img.shields.io/github/v/release/vstorm-co/agenticos?label=release&color=blue" alt="Versão"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Apache-2.0"></a>
-  <a href="https://ai.pydantic.dev"><img src="https://img.shields.io/badge/Powered%20by-Pydantic%20AI-E92063?logo=pydantic&logoColor=white" alt="Built with Pydantic AI"></a>
+  <a href="https://ai.pydantic.dev"><img src="https://img.shields.io/badge/Powered%20by-Pydantic%20AI-E92063?logo=pydantic&logoColor=white" alt="Construído com Pydantic AI"></a>
 </p>
 
 <p>
@@ -57,7 +59,8 @@
 </p>
 
 <p>
-  <b>English</b> &middot;
+  <b>Português (Brasil)</b> &middot;
+  <a href="https://github.com/vstorm-co/agenticos/blob/main/README.md">English</a> &middot;
   <a href="README.pl.md">Polski</a> &middot;
   <a href="README.de.md">Deutsch</a> &middot;
   <a href="README.es.md">Español</a> &middot;
@@ -68,235 +71,235 @@
 
 </div>
 
-<a href="docs/assets/readme/highlight-hero.webp"><img src="docs/assets/readme/highlight-hero.webp" alt="A project chat in the dark theme: the Sales Desk's quote for Aster Retail, Jon Lee's reply asking for the price at 10% off, the Finance Analyst's margin check and App Builder's Client quote app." width="100%"></a>
+<a href="docs/assets/readme/highlight-hero.webp"><img src="docs/assets/readme/highlight-hero.webp" alt="Um chat de projeto no tema escuro: a cotação da Sales Desk para a Aster Retail, a resposta de Jon Lee pedindo o preço com 10% de desconto, a verificação de margem do Finance Analyst e o aplicativo Client quote do App Builder." width="100%"></a>
 
-With self-hosted AgenticOS, your team can build and share agents in the browser, search company documents with RAG and connect business tools through MCP. Choose a model for each agent, set budgets and review the audit log. Agents can also delegate coding tasks to Claude Code or Codex using an existing subscription.
+Com o AgenticOS auto-hospedado, sua equipe pode construir e compartilhar agentes no navegador, pesquisar documentos da empresa com RAG e conectar ferramentas de negócio por MCP. Escolha um modelo para cada agente, defina orçamentos e revise o registro de auditoria. Os agentes também podem delegar tarefas de programação ao Claude Code ou ao Codex usando uma assinatura existente.
 
-**New here?** Click through the [17-slide introduction](https://vstorm-co.github.io/agenticos/presentation/): the problem, the idea, the product on real screens, its controls and limits, and how to start. For every screen in detail, open the [47-slide product tour](https://vstorm-co.github.io/agenticos/presentation/tour/). Arrow keys step through either deck; `O` lists every slide.
+**Chegou agora?** Percorra a [apresentação de introdução, com 17 slides](https://vstorm-co.github.io/agenticos/presentation/): o problema, a ideia, o produto em telas reais, seus controles e limites, e como começar. Para ver cada tela em detalhe, abra o [tour pelo produto, com 47 slides](https://vstorm-co.github.io/agenticos/presentation/tour/). As setas do teclado avançam em qualquer uma das apresentações; `O` lista todos os slides.
 
-## New in the latest releases
+## Novidades nas versões mais recentes
 
-- **Your local Claude Code or Codex, inside desktop chat.** Choose a coding agent per conversation, work in an approved local folder, resume its session and apply corrections while it works. Sign in through the coding agent's own terminal flow.
-- **Your skills and project instructions.** Opt a desktop conversation into local skills and `AGENTS.md` / `CLAUDE.md`, read from your computer. Each new chat starts with this sharing off.
-- **Discord joins Slack, Teams, Telegram and Mattermost.** Answer mentions, direct messages and `/ask`; review approvals and questions in the channel. [Set up a channel](https://vstorm-co.github.io/agenticos/channels/).
-- **More useful Visuals and Apps.** Draw country maps, pins and routes with the bundled `AOWorldMap`, or use the presentation skills to build a deck as an App. A command watcher can follow test or log output while an agent works.
+- **Seu Claude Code ou Codex local, dentro do chat desktop.** Escolha um agente de programação por conversa, trabalhe em uma pasta local aprovada, retome a sessão dele e aplique correções enquanto ele trabalha. Entre pelo fluxo de terminal do próprio agente de programação.
+- **Suas skills e instruções de projeto.** Inclua uma conversa desktop nas skills locais e no `AGENTS.md` / `CLAUDE.md`, lidos do seu computador. Cada chat novo começa com esse compartilhamento desligado.
+- **O Discord se junta a Slack, Teams, Telegram e Mattermost.** Responda a menções, mensagens diretas e `/ask`; revise aprovações e perguntas no canal. [Configure um canal](https://vstorm-co.github.io/agenticos/channels/).
+- **Visuals e Apps mais úteis.** Desenhe mapas de países, marcadores e rotas com o `AOWorldMap` incluído, ou use as skills de apresentação para construir uma apresentação como um App. Um monitor de comandos pode acompanhar a saída de testes ou de logs enquanto um agente trabalha.
 
-[Release notes](https://github.com/vstorm-co/agenticos/releases) · [Desktop guide](https://vstorm-co.github.io/agenticos/desktop/)
+[Notas de versão](https://github.com/vstorm-co/agenticos/releases) · [Guia desktop](https://vstorm-co.github.io/agenticos/desktop/)
 
-## ⚡ Highlights
+## ⚡ Destaques
 
-### Your team and your agents, in one live room
+### Sua equipe e seus agentes, em uma sala ao vivo
 
-A project gives everyone the same files, instructions and a computer for the agents. Invite colleagues and work the way a team works: see who is here, watch a teammate's agent answer as it is written, and bring in any agent, tool or document with an `@`.
+Um projeto dá a todos os mesmos arquivos, instruções e um computador para os agentes. Convide colegas e trabalhe do jeito que uma equipe trabalha: veja quem está aqui, acompanhe o agente de um colega respondendo enquanto escreve e traga qualquer agente, ferramenta ou documento com um `@`.
 
-<a href="docs/assets/readme/highlight-projects.webp"><img src="docs/assets/readme/highlight-projects.webp" alt="The Aster renewal project chat: the Sales Desk has written the email with Jon's approved price and waits for a person to approve sending it through Gmail." width="100%"></a>
+<a href="docs/assets/readme/highlight-projects.webp"><img src="docs/assets/readme/highlight-projects.webp" alt="O chat do projeto de renovação da Aster: a Sales Desk escreveu o e-mail com o preço aprovado por Jon e aguarda uma pessoa aprovar o envio pelo Gmail." width="100%"></a>
 
-### Reply to anyone, and the agent knows who said what
+### Responda a qualquer pessoa, e o agente sabe quem disse o quê
 
-Reply to a person or an agent's answer, and the agent applies the change and says whose it was. Every message carries a name, so a decision has an owner.
+Responda a uma pessoa ou à resposta de um agente, e o agente aplica a mudança e diz de quem ela foi. Cada mensagem carrega um nome, então uma decisão tem dono.
 
-<a href="docs/assets/readme/highlight-reply.webp"><img src="docs/assets/readme/highlight-reply.webp" alt="Jon Lee replies to the Sales Desk's quote and asks for the price at 10% off; the Finance Analyst answers with the margin, Jon approves a 12-month term and App Builder publishes the Client quote app." width="100%"></a>
+<a href="docs/assets/readme/highlight-reply.webp"><img src="docs/assets/readme/highlight-reply.webp" alt="Jon Lee responde à cotação da Sales Desk e pede o preço com 10% de desconto; o Finance Analyst responde com a margem, Jon aprova um prazo de 12 meses e o App Builder publica o aplicativo Client quote." width="100%"></a>
 
-### Claude Code and Codex, on your team
+### Claude Code e Codex, na sua equipe
 
-Any agent can hand software work to Claude Code or Codex. They build in the agent's own computer, on your ChatGPT or Claude subscription, and report what they changed, what they checked and what they need from you.
+Qualquer agente pode passar trabalho de software para o Claude Code ou o Codex. Eles constroem no computador do próprio agente, na sua assinatura do ChatGPT ou do Claude, e relatam o que mudaram, o que verificaram e do que precisam de você.
 
-<a href="docs/assets/readme/highlight-coding.webp"><img src="docs/assets/readme/highlight-coding.webp" alt="The Engineering agent hands Peter Collins's CSV export bug to Codex: the task, the two changed files, the diff and the branch waiting for review. Above it, the subscriptions a team can sign in with: Claude, ChatGPT, Google Antigravity, Grok, Kimi Code, Devin and Meta AI." width="100%"></a>
+<a href="docs/assets/readme/highlight-coding.webp"><img src="docs/assets/readme/highlight-coding.webp" alt="O agente Engineering passa o bug de exportação CSV de Peter Collins para o Codex: a tarefa, os dois arquivos alterados, o diff e a branch aguardando revisão. Acima, as assinaturas com as quais uma equipe pode entrar: Claude, ChatGPT, Google Antigravity, Grok, Kimi Code, Devin e Meta AI." width="100%"></a>
 
-### Ask how it works, get a drawing you can use
+### Pergunte como funciona, receba um desenho que você pode usar
 
-An agent draws while it writes: a diagram from your documents, a calculator with sliders, a chart or a 3D scene, live under its message. One click saves it as an app your team opens by link.
+Um agente desenha enquanto escreve: um diagrama a partir dos seus documentos, uma calculadora com controles deslizantes, um gráfico ou uma cena 3D, ao vivo abaixo da mensagem dele. Um clique salva aquilo como um aplicativo que sua equipe abre por link.
 
-<a href="docs/assets/readme/highlight-visuals.webp"><img src="docs/assets/readme/highlight-visuals.webp" alt="A flow diagram the Operations agent drew in chat: where this week's 840 tonnes went from Northwind's three yards to each customer, with the busiest lane and the late yard." width="100%"></a>
+<a href="docs/assets/readme/highlight-visuals.webp"><img src="docs/assets/readme/highlight-visuals.webp" alt="Um diagrama de fluxo que o agente Operations desenhou no chat: para onde foram as 840 toneladas desta semana, dos três pátios da Northwind para cada cliente, com a rota mais movimentada e o pátio atrasado." width="100%"></a>
 
-### Write to an agent and leave
+### Escreva para um agente e saia
 
-Close the tab while an agent works. It keeps going in the background and notifies you when the result is ready in chat.
+Feche a aba enquanto um agente trabalha. Ele continua em segundo plano e avisa você quando o resultado estiver pronto no chat.
 
-<a href="docs/assets/readme/highlight-research.webp"><img src="docs/assets/readme/highlight-research.webp" alt="The Logistics agent's comparison of four haulage firms for Riverside's bulk loads: price per tonne, minimum load, earliest start and a source link for every row." width="100%"></a>
+<a href="docs/assets/readme/highlight-research.webp"><img src="docs/assets/readme/highlight-research.webp" alt="A comparação do agente Logistics entre quatro transportadoras para as cargas a granel da Riverside: preço por tonelada, carga mínima, início mais cedo e um link de fonte para cada linha." width="100%"></a>
 
-### Your day, on one screen
+### Seu dia, em uma tela
 
-Open your dashboard to see what your AI agents finished overnight, how much they spent and which decisions are waiting for you. Pick up any conversation where you left off.
+Abra seu painel para ver o que seus agentes de IA terminaram durante a noite, quanto gastaram e quais decisões estão esperando por você. Retome qualquer conversa de onde parou.
 
-<a href="docs/assets/readme/highlight-dashboard.webp"><img src="docs/assets/readme/highlight-dashboard.webp" alt="Anna's Me dashboard: her runs and spend this period, a briefing with Aster's discount request and the Riverside crane, and a carousel of AgenticOS capabilities." width="100%"></a>
+<a href="docs/assets/readme/highlight-dashboard.webp"><img src="docs/assets/readme/highlight-dashboard.webp" alt="O painel Me de Anna: suas execuções e gastos neste período, um briefing com o pedido de desconto da Aster e o guindaste da Riverside, e um carrossel de capacidades do AgenticOS." width="100%"></a>
 
-### Agents that work as a team
+### Agentes que trabalham em equipe
 
-One agent splits a request across specialist subagents and brings their findings back to the same chat. You can see what each one contributed.
+Um agente divide um pedido entre subagentes especialistas e traz as conclusões deles de volta ao mesmo chat. Você pode ver o que cada um contribuiu.
 
-<a href="docs/assets/readme/highlight-subagents.webp"><img src="docs/assets/readme/highlight-subagents.webp" alt="The Chief of Staff's Monday brief on the Aster renewal, written from what Sales Desk, Finance Analyst and Logistics answered: where the deal stands, a duplicate invoice, the next pickup and what to raise in the meeting." width="100%"></a>
+<a href="docs/assets/readme/highlight-subagents.webp"><img src="docs/assets/readme/highlight-subagents.webp" alt="O resumo de segunda-feira do Chief of Staff sobre a renovação da Aster, escrito a partir do que Sales Desk, Finance Analyst e Logistics responderam: em que pé está o negócio, uma fatura duplicada, a próxima coleta e o que levantar na reunião." width="100%"></a>
 
-### A real browser, right in the chat
+### Um navegador de verdade, direto no chat
 
-Watch the agent browse the web, take over to sign in or point to a part of the page and leave a comment.
+Acompanhe o agente navegando na web, assuma o controle para entrar ou apontar para uma parte da página e deixe um comentário.
 
-<a href="docs/assets/readme/highlight-browser.webp"><img src="docs/assets/readme/highlight-browser.webp" alt="The Logistics agent's recorded browser steps: a web search, three haulage firms' pages opened and read, and a table query, before its sourced answer." width="100%"></a>
+<a href="docs/assets/readme/highlight-browser.webp"><img src="docs/assets/readme/highlight-browser.webp" alt="Os passos gravados do navegador do agente Logistics: uma pesquisa na web, páginas de três transportadoras abertas e lidas, e uma consulta a tabela, antes da resposta com fontes." width="100%"></a>
 
-### Build, equip and test in one window
+### Construa, equipe e teste em uma janela
 
-Test an agent before sharing it with your team. Review its response and the tools it used.
+Teste um agente antes de compartilhá-lo com sua equipe. Revise a resposta dele e as ferramentas que ele usou.
 
-<a href="docs/assets/readme/highlight-builder-test.webp"><img src="docs/assets/readme/highlight-builder-test.webp" alt="Finance Analyst checking invoice INV-0091 in the builder's draft test panel: 48 bearings at $125, $180 delivery, 8% sales tax and a total of $6,674.40." width="100%"></a>
+<a href="docs/assets/readme/highlight-builder-test.webp"><img src="docs/assets/readme/highlight-builder-test.webp" alt="Finance Analyst verificando a fatura INV-0091 no painel de teste de rascunho do construtor: 48 rolamentos a US$ 125, US$ 180 de entrega, 8% de imposto sobre vendas e um total de US$ 6.674,40." width="100%"></a>
 
-### Apps, not just answers
+### Aplicativos, não só respostas
 
-An agent publishes a dashboard or a report as a page with a stable link and versions.
+Um agente publica um painel ou um relatório como uma página com link estável e versões.
 
-<a href="docs/assets/readme/highlight-app.webp"><img src="docs/assets/readme/highlight-app.webp" alt="Yard operations App: tonnage by month, overdue jobs, the three yards, today's pickups and what happened overnight." width="100%"></a>
+<a href="docs/assets/readme/highlight-app.webp"><img src="docs/assets/readme/highlight-app.webp" alt="Aplicativo Yard operations: tonelagem por mês, trabalhos atrasados, os três pátios, as coletas de hoje e o que aconteceu durante a noite." width="100%"></a>
 
-*An agent publishes a morning report as an interactive app. This example uses fictional shipments.*
+*Um agente publica um relatório matinal como um aplicativo interativo. Este exemplo usa embarques fictícios.*
 
 <details>
-<summary>Another prepared App: revenue</summary>
+<summary>Outro App preparado: receita</summary>
 
-A working local demonstration with fictional data: Revenue Pulse shows recurring revenue, the pipeline by stage and the deals to watch. No CRM is connected.
+Uma demonstração local funcional com dados fictícios: o Revenue Pulse mostra a receita recorrente, o pipeline por etapa e os negócios para acompanhar. Nenhum CRM está conectado.
 
-<a href="docs/assets/readme/highlight-revenue.webp"><img src="docs/assets/readme/highlight-revenue.webp" alt="Revenue Pulse App: monthly recurring revenue, open pipeline, win rate, a 12-month revenue chart, pipeline by stage and the deals to watch." width="100%"></a>
+<a href="docs/assets/readme/highlight-revenue.webp"><img src="docs/assets/readme/highlight-revenue.webp" alt="Aplicativo Revenue Pulse: receita recorrente mensal, pipeline aberto, taxa de conversão, um gráfico de receita de 12 meses, pipeline por etapa e os negócios para acompanhar." width="100%"></a>
 
 </details>
 
-### A website widget, on your own site
+### Um widget de site, no seu próprio site
 
-The actual AgenticOS widget runs a published, read-only agent on the fictional Haven hotel website. It answers from the hotel's knowledge base. Bookings and payments are not connected.
+O widget real do AgenticOS executa um agente publicado e somente leitura no site fictício do hotel Haven. Ele responde a partir da base de conhecimento do hotel. Reservas e pagamentos não estão conectados.
 
-<a href="docs/assets/readme/highlight-widget.webp"><img src="docs/assets/readme/highlight-widget.webp" alt="The fictional Haven hotel website with the actual AgenticOS widget answering a late-checkout question from the hotel's knowledge base." width="100%"></a>
+<a href="docs/assets/readme/highlight-widget.webp"><img src="docs/assets/readme/highlight-widget.webp" alt="O site fictício do hotel Haven com o widget real do AgenticOS respondendo a uma pergunta sobre check-out tardio a partir da base de conhecimento do hotel." width="100%"></a>
 
-[Build and publish a website widget](https://vstorm-co.github.io/agenticos/howto/support-widget/)
+[Construa e publique um widget de site](https://vstorm-co.github.io/agenticos/howto/support-widget/)
 
-### 4,700+ MCP servers
+### Mais de 4.700 servidores MCP
 
-Connect Notion, GitHub, Jira or your own server, and choose which tools each agent may call.
+Conecte Notion, GitHub, Jira ou o seu próprio servidor, e escolha quais ferramentas cada agente pode chamar.
 
-<a href="docs/assets/readme/highlight-mcp-servers.webp"><img src="docs/assets/readme/highlight-mcp-servers.webp" alt="The integrations gallery: built-in Google, Microsoft, Slack and IMAP accounts beside MCP servers such as GitHub, Linear, Notion and Sentry, each with its Connect button." width="100%"></a>
+<a href="docs/assets/readme/highlight-mcp-servers.webp"><img src="docs/assets/readme/highlight-mcp-servers.webp" alt="A galeria de integrações: contas integradas do Google, da Microsoft, do Slack e IMAP ao lado de servidores MCP como GitHub, Linear, Notion e Sentry, cada um com seu botão Conectar." width="100%"></a>
 
-### Work in AgenticOS from Claude Code, Codex or Cursor
+### Trabalhe no AgenticOS a partir do Claude Code, do Codex ou do Cursor
 
-AgenticOS is an MCP server. Add it with one command and sign in through the browser: your coding assistant can list and run agents, read runs and what they cost, and search and fill knowledge bases, within what you allowed.
+O AgenticOS é um servidor MCP. Adicione-o com um comando e entre pelo navegador: seu assistente de programação pode listar e executar agentes, ler execuções e quanto custaram, e pesquisar e preencher bases de conhecimento, dentro do que você permitiu.
 
-<a href="docs/assets/readme/highlight-mcp-server.webp"><img src="docs/assets/readme/highlight-mcp-server.webp" alt="The MCP clients settings: the AgenticOS server URL, sign-in through the browser or with an API key, and the one-line command that adds it to Claude Code, with tabs for Codex, Claude Desktop, Cursor and VS Code" width="100%"></a>
+<a href="docs/assets/readme/highlight-mcp-server.webp"><img src="docs/assets/readme/highlight-mcp-server.webp" alt="As configurações de clientes MCP: a URL do servidor AgenticOS, entrada pelo navegador ou com uma chave de API, e o comando de uma linha que o adiciona ao Claude Code, com abas para Codex, Claude Desktop, Cursor e VS Code" width="100%"></a>
 
-## 📸 See it in action
+## 📸 Veja em ação
 
-Browse the [current product gallery](https://vstorm-co.github.io/agenticos/screens/). The example app below uses fictional data.
+Navegue pela [galeria atual do produto](https://vstorm-co.github.io/agenticos/screens/). O aplicativo de exemplo abaixo usa dados fictícios.
 
-<a href="docs/assets/readme/highlight-quote.webp"><img src="docs/assets/readme/highlight-quote.webp" alt="Client quote App: 160 seats on a slider, $7,200 a month and a Request 10% off button." width="100%"></a>
+<a href="docs/assets/readme/highlight-quote.webp"><img src="docs/assets/readme/highlight-quote.webp" alt="Aplicativo Client quote: 160 licenças em um controle deslizante, US$ 7.200 por mês e um botão Pedir 10% de desconto." width="100%"></a>
 
-## 🧩 Build useful work around your agents
+## 🧩 Construa trabalho útil ao redor dos seus agentes
 
-Use [Workflows](https://vstorm-co.github.io/agenticos/workflows/) to connect typed steps, agent calls and MCP tools on a visual canvas. Store structured results in [Virtual Tables](https://vstorm-co.github.io/agenticos/virtual-tables/), start work with [Routines](https://vstorm-co.github.io/agenticos/triggers/), and review runs and approvals. [Voice calls](https://vstorm-co.github.io/agenticos/voice/) and the [desktop app](https://vstorm-co.github.io/agenticos/desktop/) provide other ways to work with the same published agents.
+Use [Workflows](https://vstorm-co.github.io/agenticos/workflows/) para conectar etapas tipadas, chamadas de agentes e ferramentas MCP em uma tela visual. Armazene resultados estruturados em [Virtual Tables](https://vstorm-co.github.io/agenticos/virtual-tables/), inicie trabalhos com [Rotinas](https://vstorm-co.github.io/agenticos/triggers/) e revise execuções e aprovações. [Chamadas de voz](https://vstorm-co.github.io/agenticos/voice/) e o [aplicativo desktop](https://vstorm-co.github.io/agenticos/desktop/) oferecem outras maneiras de trabalhar com os mesmos agentes publicados.
 
-**Visual workflows, from a new record to a human-reviewed decision.**
+**Fluxos de trabalho visuais, de um registro novo a uma decisão revisada por uma pessoa.**
 
-<a href="docs/assets/readme/highlight-workflows.webp"><img src="docs/assets/readme/highlight-workflows.webp" alt="The Invoice checks workflow: a new invoice in the Invoices table, its payments listed, the Finance Analyst matching them, and a person approving before the record is marked duplicate or matched." width="100%"></a>
+<a href="docs/assets/readme/highlight-workflows.webp"><img src="docs/assets/readme/highlight-workflows.webp" alt="O fluxo de trabalho Invoice checks: uma fatura nova na tabela Invoices, seus pagamentos listados, o Finance Analyst conciliando-os, e uma pessoa aprovando antes de o registro ser marcado como duplicado ou conciliado." width="100%"></a>
 
-**Structured work your agents and your team can read together.**
+**Trabalho estruturado que seus agentes e sua equipe podem ler juntos.**
 
-<a href="docs/assets/readme/highlight-tables.webp"><img src="docs/assets/readme/highlight-tables.webp" alt="Northwind's Sales pipeline table as a Kanban board: deals by stage with seats, monthly value, owner and the agent working on each." width="100%"></a>
+<a href="docs/assets/readme/highlight-tables.webp"><img src="docs/assets/readme/highlight-tables.webp" alt="A tabela Sales pipeline da Northwind como um quadro Kanban: negócios por etapa, com licenças, valor mensal, responsável e o agente trabalhando em cada um." width="100%"></a>
 
-Switch between a table and a Kanban board to track owners and next steps. The companies shown are fictional.
+Alterne entre uma tabela e um quadro Kanban para acompanhar responsáveis e próximos passos. As empresas mostradas são fictícias.
 
-Start with a recognizable task: an [LLM wiki in a Project](https://vstorm-co.github.io/agenticos/projects/), a [website agent widget](https://vstorm-co.github.io/agenticos/channels/), or a team working from shared project files and instructions. A widget supplies the conversation surface; recommendations and cart actions still need your catalog, tool integration and permission checks.
+Comece com uma tarefa reconhecível: uma [wiki de LLM em um Projeto](https://vstorm-co.github.io/agenticos/projects/), um [widget de agente para site](https://vstorm-co.github.io/agenticos/channels/) ou uma equipe trabalhando a partir de arquivos e instruções de projeto compartilhados. Um widget fornece a superfície de conversa; recomendações e ações de carrinho ainda precisam do seu catálogo, da integração de ferramentas e das verificações de permissão.
 
-## 💡 What is AgenticOS?
+## 💡 O que é o AgenticOS?
 
-**AgenticOS is an open-source (Apache-2.0), self-hosted layer for building, sharing and governing AI agents across a company.** Teams configure an agent in the browser by writing its instructions, choosing a model and switching on tools. They connect it to company documents and apps, and publish it to web chat, Slack, Teams, Discord, Mattermost, Telegram, WhatsApp, a website widget or an API. Administrators control who can use each agent, what it may spend and which actions need a person's approval. Every run is recorded.
+**O AgenticOS é uma camada auto-hospedada e de código aberto (Apache-2.0) para construir, compartilhar e governar agentes de IA em uma empresa.** As equipes configuram um agente no navegador escrevendo suas instruções, escolhendo um modelo e ligando ferramentas. Conectam-no a documentos e aplicativos da empresa e publicam-no no chat web, Slack, Teams, Discord, Mattermost, Telegram, WhatsApp, um widget de site ou uma API. Os administradores controlam quem pode usar cada agente, quanto ele pode gastar e quais ações precisam da aprovação de uma pessoa. Cada execução é registrada.
 
-Most agent frameworks give you a library, so every change to an agent's behaviour is a pull request, a review and a release. That is the wrong shape for the small agents a company actually wants, because the person who knows what the agent should say is not the person with commit access. **Code defines, configuration composes:** engineers extend what there is to assemble, and configuration can only ever reach what code registered.
+A maioria dos frameworks de agentes entrega uma biblioteca, então cada mudança no comportamento de um agente é um pull request, uma revisão e uma versão. Esse é o formato errado para os agentes pequenos que uma empresa realmente quer, porque a pessoa que sabe o que o agente deveria dizer não é a pessoa com acesso de commit. **O código define, a configuração compõe:** os engenheiros ampliam o que há para montar, e a configuração só consegue alcançar o que o código registrou.
 
-It runs on your own infrastructure with Docker Compose and works with 28 model providers, including your ChatGPT subscription and local models through Ollama and vLLM. Agents run on [Pydantic AI](https://ai.pydantic.dev) and [pydantic-ai-harness](https://pydantic.dev/docs/ai/harness/); the layer around them uses FastAPI, PostgreSQL with pgvector and Next.js. It is maintained by [Vstorm](https://vstorm.co).
+Ele roda na sua própria infraestrutura com Docker Compose e funciona com 28 provedores de modelos, incluindo sua assinatura do ChatGPT e modelos locais pelo Ollama e pelo vLLM. Os agentes rodam sobre o [Pydantic AI](https://ai.pydantic.dev) e o [pydantic-ai-harness](https://pydantic.dev/docs/ai/harness/); a camada ao redor deles usa FastAPI, PostgreSQL com pgvector e Next.js. É mantido pela [Vstorm](https://vstorm.co).
 
-**Who it is for:**
+**Para quem é:**
 
-- Companies that want **an internal AI agent layer** they own, instead of per-seat assistants in a vendor's cloud.
-- Teams with **repeated work over documents and tools**, such as reports, support answers, contract checks and data analysis.
-- IT and security teams that need **data sovereignty, company sign-in, budgets, approvals and an audit trail** for AI agents.
-- Engineers who want **typed Python extension points** and a console their non-technical colleagues can use.
+- Empresas que querem **uma camada interna de agentes de IA** que seja delas, em vez de assistentes por licença na nuvem de um fornecedor.
+- Equipes com **trabalho repetido sobre documentos e ferramentas**, como relatórios, respostas de suporte, verificações de contratos e análise de dados.
+- Equipes de TI e segurança que precisam de **soberania de dados, login da empresa, orçamentos, aprovações e uma trilha de auditoria** para agentes de IA.
+- Engenheiros que querem **pontos de extensão tipados em Python** e um console que seus colegas não técnicos consigam usar.
 
-<a href="docs/assets/readme/company-architecture-diagram.webp"><img src="docs/assets/readme/company-architecture-diagram.webp" alt="AgenticOS connects chat, projects and applications to agents on your servers. Access rules, budgets, approvals and audit logs apply across teams." width="100%"></a>
+<a href="docs/assets/readme/company-architecture-diagram.webp"><img src="docs/assets/readme/company-architecture-diagram.webp" alt="O AgenticOS conecta chat, projetos e aplicativos a agentes nos seus servidores. Regras de acesso, orçamentos, aprovações e registros de auditoria valem para todas as equipes." width="100%"></a>
 
-<p align="center"><sub><b>How it fits into your company.</b> You control which tools, documents and models each agent can use.</sub></p>
+<p align="center"><sub><b>Como ele se encaixa na sua empresa.</b> Você controla quais ferramentas, documentos e modelos cada agente pode usar.</sub></p>
 
-**How AgenticOS fits into a company:** departments such as finance, operations or the board use shared agents in web chat, Slack or a private workspace. Your systems call agents through the API, and events or schedules start them automatically. Every request passes the same controls: roles, budgets, approvals, guardrails and a recorded run. Your data, vectors, code sandboxes, the credential vault and optional local models stay on your infrastructure. Hosted models, SaaS tools and document sources outside are used only when you configure them.
+**Como o AgenticOS se encaixa em uma empresa:** departamentos como financeiro, operações ou a diretoria usam agentes compartilhados no chat web, no Slack ou em um workspace privado. Seus sistemas chamam agentes pela API, e eventos ou agendamentos os iniciam automaticamente. Cada solicitação passa pelos mesmos controles: papéis, orçamentos, aprovações, barreiras de proteção e uma execução registrada. Seus dados, vetores, sandboxes de código, o cofre de credenciais e os modelos locais opcionais ficam na sua infraestrutura. Modelos hospedados, ferramentas SaaS e fontes de documentos externas só são usados quando você os configura.
 
-28 model providers · 4,700+ MCP gallery entries · shared chat and Projects · visual workflows and virtual tables · web, desktop, API and messaging channels. Configure availability and tools for each published agent.
+28 provedores de modelos · mais de 4.700 itens na galeria MCP · chat compartilhado e Projetos · fluxos de trabalho visuais e tabelas virtuais · canais web, desktop, API e mensagens. Configure a disponibilidade e as ferramentas de cada agente publicado.
 
-## ✨ What you can do
+## ✨ O que você pode fazer
 
-| For your team | What AgenticOS provides |
+| Para sua equipe | O que o AgenticOS oferece |
 |---|---|
-| [Work with files and code](#-work-with-files-and-code) | Analyze CSVs, produce charts and documents, work on repositories |
-| [Build reusable agents](#-build-agents-your-team-can-reuse) | Choose models and tools, publish versions, share agents with colleagues |
-| [Connect company knowledge](#-teach-agents-how-your-team-works) | Reuse skills, context and searchable documents across agents |
-| [Share the results](#-publish-results-as-interactive-pages) | Publish interactive pages with stable links and version history |
-| [Run and monitor](#-track-runs-costs-and-approvals) | Customize dashboards, inspect runs, schedule tasks and set budgets |
-| [Organize company access](#-organize-teams-with-roles-and-groups) | Combine roles, department groups and company sign-in |
+| [Trabalhar com arquivos e código](#-trabalhar-com-arquivos-e-código) | Analisar CSVs, produzir gráficos e documentos, trabalhar em repositórios |
+| [Construir agentes reutilizáveis](#-construa-agentes-que-sua-equipe-pode-reutilizar) | Escolher modelos e ferramentas, publicar versões, compartilhar agentes com colegas |
+| [Conectar o conhecimento da empresa](#-ensine-aos-agentes-como-sua-equipe-trabalha) | Reutilizar skills, contexto e documentos pesquisáveis entre agentes |
+| [Compartilhar os resultados](#-publique-resultados-como-páginas-interativas) | Publicar páginas interativas com links estáveis e histórico de versões |
+| [Executar e monitorar](#-acompanhe-execuções-custos-e-aprovações) | Personalizar painéis, inspecionar execuções, agendar tarefas e definir orçamentos |
+| [Organizar o acesso da empresa](#-organize-equipes-com-papéis-e-grupos) | Combinar papéis, grupos de departamentos e login da empresa |
 
-## 🚀 Quick start
+## 🚀 Primeiros passos
 
-### Choose how you want to start
+### Escolha como quer começar
 
-**One company workspace, many ways to connect.** The server runs AgenticOS; the desktop app connects to it. Joining an existing workspace needs no Docker or developer tools.
+**Um workspace da empresa, muitas maneiras de conectar.** O servidor executa o AgenticOS; o aplicativo desktop se conecta a ele. Entrar em um workspace existente não precisa de Docker nem de ferramentas de desenvolvedor.
 
-| Your situation | Next step |
+| Sua situação | Próximo passo |
 |---|---|
-| Your company already has AgenticOS | Ask for the workspace URL and sign in through your browser, or [install the desktop app](#install-the-desktop-app). |
-| You want a workspace for your company | Have your IT team [deploy a server](#deploy-a-company-server), or [ask Vstorm to help](https://vstorm.co/contact-us/). |
-| You want a workspace without running a server | [Get AgenticOS Cloud](https://vstorm-co.github.io/vstormos-landing/cloud/): a private server that Vstorm sets up and runs, $29 per person a month. You connect your own AI models. |
-| You want to try it on your computer without terminal commands | [Install the desktop app](#install-the-desktop-app), choose **On this computer** and follow setup. Review the [requirements](https://vstorm-co.github.io/agenticos/desktop/#running-it) first; AI requires a configured model, while recorded examples need none. |
-| You are a developer exploring locally | [Run the Docker quickstart](#try-it-locally). |
+| Sua empresa já tem o AgenticOS | Peça a URL do workspace e entre pelo navegador, ou [instale o aplicativo desktop](#instale-o-aplicativo-desktop). |
+| Você quer um workspace para a sua empresa | Peça à sua equipe de TI para [implantar um servidor](#implante-um-servidor-da-empresa), ou [peça ajuda à Vstorm](https://vstorm.co/contact-us/). |
+| Você quer um workspace sem executar um servidor | [Contrate o AgenticOS Cloud](https://vstorm-co.github.io/vstormos-landing/cloud/): um servidor privado que a Vstorm configura e executa, por US$ 29 por pessoa ao mês. Você conecta seus próprios modelos de IA. |
+| Você quer testar no seu computador sem comandos de terminal | [Instale o aplicativo desktop](#instale-o-aplicativo-desktop), escolha **Neste computador** e siga a configuração. Revise os [requisitos](https://vstorm-co.github.io/agenticos/desktop/#running-it) antes; a IA exige um modelo configurado, enquanto os exemplos gravados não exigem nenhum. |
+| Você é desenvolvedor explorando localmente | [Execute o início rápido com Docker](#teste-localmente). |
 
-### Try it locally
+### Teste localmente
 
 <details id="local-quickstart">
-<summary>For developers: try AgenticOS locally with Docker</summary>
+<summary>Para desenvolvedores: teste o AgenticOS localmente com Docker</summary>
 
-Start with Docker Compose and access to a model provider. On macOS or Linux, run:
+Comece com o Docker Compose e acesso a um provedor de modelos. No macOS ou no Linux, execute:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
 ```
 
-On Windows, run the same command inside WSL2 with Docker Desktop's WSL2 integration switched on. The installer asks for a model provider and key, your login and an organization name, pulls the published images and starts a deployment with a working agent in it. A host with 4 vCPU and 8 GB of RAM runs it. Then open **http://localhost:3000** and sign in with the login you chose during installation.
+No Windows, execute o mesmo comando dentro do WSL2, com a integração WSL2 do Docker Desktop ligada. O instalador pede um provedor de modelos e uma chave, seu login e um nome de organização, baixa as imagens publicadas e inicia uma implantação com um agente funcionando nela. Um host com 4 vCPU e 8 GB de RAM a executa. Depois abra **http://localhost:3000** e entre com o login que você escolheu durante a instalação.
 
-**Your first agent:** follow the [document-assistant walkthrough](https://vstorm-co.github.io/agenticos/howto/first-document-agent/) to upload a handbook, ask questions and check answers against cited sources. Then pick a next task from [30 tutorials](https://vstorm-co.github.io/agenticos/use-cases/), each with a sample input and a check you can run.
+**Seu primeiro agente:** siga o [passo a passo do assistente de documentos](https://vstorm-co.github.io/agenticos/howto/first-document-agent/) para enviar um manual, fazer perguntas e verificar as respostas contra as fontes citadas. Depois escolha uma próxima tarefa entre [30 tutoriais](https://vstorm-co.github.io/agenticos/use-cases/), cada um com uma entrada de exemplo e uma verificação que você pode executar.
 
 <details>
-<summary>Inspect the installer or deploy another way</summary>
+<summary>Inspecione o instalador ou implante de outra maneira</summary>
 
-Read the [installer](scripts/quickstart.sh) before running it. To check prerequisites without installing:
+Leia o [instalador](scripts/quickstart.sh) antes de executá-lo. Para verificar os pré-requisitos sem instalar:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash -s -- --check
 ```
 
-For manual Docker Compose setup, pinned versions and troubleshooting, follow the [installation guide](https://vstorm-co.github.io/agenticos/install/). For development from source, see [Contributing](https://vstorm-co.github.io/agenticos/help/).
+Para a configuração manual do Docker Compose, versões fixadas e solução de problemas, siga o [guia de instalação](https://vstorm-co.github.io/agenticos/install/). Para desenvolver a partir do código-fonte, veja [Contribuindo](https://vstorm-co.github.io/agenticos/help/).
 
 </details>
 
 </details>
 
-## ☁️ One-click deploy
+## ☁️ Implantação com um clique
 
-<a href="https://repocloud.io/details/Agenticos/"><img src="https://d16t0pc4846x52.cloudfront.net/deploylobe.svg" alt="Deploy on RepoCloud" height="42"></a>
-<a href="https://railway.com/deploy/agenticos"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="42"></a>
+<a href="https://repocloud.io/details/Agenticos/"><img src="https://d16t0pc4846x52.cloudfront.net/deploylobe.svg" alt="Implantar no RepoCloud" height="42"></a>
+<a href="https://railway.com/deploy/agenticos"><img src="https://railway.com/button.svg" alt="Implantar no Railway" height="42"></a>
 
-Review the provider's instructions, image versions and included services before deploying. These hosting templates are maintained separately from this repository. The Railway template currently pins an older AgenticOS release and does not include the local code sandbox.
+Revise as instruções do provedor, as versões das imagens e os serviços incluídos antes de implantar. Esses modelos de hospedagem são mantidos separadamente deste repositório. O modelo do Railway atualmente fixa uma versão mais antiga do AgenticOS e não inclui a sandbox de código local.
 
-## Run on your server. Open it anywhere.
+## Execute no seu servidor. Abra em qualquer lugar.
 
-The server holds the workspace. The browser, desktop app and phone connect to that deployment with its accounts, agents and access controls.
+O servidor guarda o workspace. O navegador, o aplicativo desktop e o celular se conectam a essa implantação com suas contas, agentes e controles de acesso.
 
 <a id="server-setup"></a>
 
-### Deploy a company server
+### Implante um servidor da empresa
 
-Your IT team sets up the workspace once, then shares an HTTPS address and creates your account. You can use that address in a browser or in the desktop app. For an assisted rollout, [talk to Vstorm](https://vstorm.co/contact-us/).
+Sua equipe de TI configura o workspace uma vez, depois compartilha um endereço HTTPS e cria sua conta. Você pode usar esse endereço em um navegador ou no aplicativo desktop. Para uma implantação assistida, [fale com a Vstorm](https://vstorm.co/contact-us/).
 
 <details>
-<summary>Server setup for IT and developers</summary>
+<summary>Configuração do servidor para TI e desenvolvedores</summary>
 
-Use a Linux host with **4 vCPU and 8 GB RAM**, Docker Engine 24+, Compose 2.24+ and `make`. Point two DNS names at it — for example `app.example.com` and `api.example.com` — and allow HTTPS through a reverse proxy. The supported deployment is Docker Compose on one host.
+Use um host Linux com **4 vCPU e 8 GB de RAM**, Docker Engine 24+, Compose 2.24+ e `make`. Aponte dois nomes DNS para ele — por exemplo, `app.example.com` e `api.example.com` — e permita HTTPS por meio de um proxy reverso. A implantação com suporte é o Docker Compose em um host.
 
 ```bash
 # On the server. Start from a released version so code and images stay aligned.
@@ -305,7 +308,7 @@ cd agenticos
 bash scripts/server-init.sh
 ```
 
-The setup asks for the site/API hostnames and certificate email, then generates `backend/.env`. Set `AGENTICOS_VERSION=1.38.2` there to pin this release. For a new host using the bundled Traefik proxy:
+A configuração pede os nomes de host do site/API e o e-mail do certificado, depois gera `backend/.env`. Defina `AGENTICOS_VERSION=1.38.2` ali para fixar esta versão. Para um host novo usando o proxy Traefik incluído:
 
 ```bash
 docker network create traefik_webgateway
@@ -314,7 +317,7 @@ make prod PROXY=traefik
 make prod-frontend PROXY=traefik
 ```
 
-Then [bootstrap the first organization, owner and agent](https://vstorm-co.github.io/agenticos/deploy/#start-it-and-create-the-first-account), open your site's HTTPS address and add your organization's model credentials. The guide also covers an existing proxy, Nginx, updates and backups. Keep a backup of the database **and the vault key in `backend/.env`**.
+Depois [faça o bootstrap da primeira organização, do proprietário e do agente](https://vstorm-co.github.io/agenticos/deploy/#start-it-and-create-the-first-account), abra o endereço HTTPS do seu site e adicione as credenciais de modelo da sua organização. O guia também cobre um proxy existente, Nginx, atualizações e backups. Mantenha um backup do banco de dados **e da chave do cofre em `backend/.env`**.
 
 ```bash
 docker compose --env-file backend/.env -f docker-compose-prod.yml \
@@ -323,47 +326,47 @@ docker compose --env-file backend/.env -f docker-compose-prod.yml \
   --org 'Your Company' --provider anthropic --api-key '<your-api-key>'
 ```
 
-[Complete server deployment guide](https://vstorm-co.github.io/agenticos/deploy/) · [Configuration checklist](https://vstorm-co.github.io/agenticos/configuration/#production-checklist)
+[Guia completo de implantação do servidor](https://vstorm-co.github.io/agenticos/deploy/) · [Lista de verificação de configuração](https://vstorm-co.github.io/agenticos/configuration/#production-checklist)
 
 </details>
 
 <a id="desktop-install"></a>
 
-### Install the desktop app
+### Instale o aplicativo desktop
 
-Download an installer from the [latest release](https://github.com/vstorm-co/agenticos/releases/latest). The links below always point to the newest version:
+Baixe um instalador da [versão mais recente](https://github.com/vstorm-co/agenticos/releases/latest). Os links abaixo sempre apontam para a versão mais nova:
 
-| System | Download | What to do |
+| Sistema | Download | O que fazer |
 |---|---|---|
-| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_aarch64.dmg) · [Intel · DMG](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64.dmg) | Open the DMG and drag AgenticOS into Applications. |
-| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64-setup.exe) · [MSI](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64_en-US.msi) | Open the EXE and follow the installer. MSI is for managed IT deployment. |
-| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_amd64.deb) · [RPM](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS.x86_64.rpm) · [AppImage](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_amd64.AppImage) | Open DEB/RPM in your software installer. For AppImage, allow execution in file properties. |
+| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_aarch64.dmg) · [Intel · DMG](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64.dmg) | Abra o DMG e arraste o AgenticOS para Aplicativos. |
+| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64-setup.exe) · [MSI](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64_en-US.msi) | Abra o EXE e siga o instalador. O MSI é para implantação gerenciada pela TI. |
+| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_amd64.deb) · [RPM](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS.x86_64.rpm) · [AppImage](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_amd64.AppImage) | Abra o DEB/RPM no seu instalador de programas. Para o AppImage, permita a execução nas propriedades do arquivo. |
 
-On a Mac, choose **Apple menu → About This Mac**: “Chip” identifies Apple silicon; “Processor: Intel” identifies an Intel Mac.
+Em um Mac, escolha **menu Apple → Sobre Este Mac**: "Chip" identifica o Apple silicon; "Processador: Intel" identifica um Mac Intel.
 
-**Prefer Homebrew on macOS?**
+**Prefere o Homebrew no macOS?**
 
-The project’s [Homebrew tap](https://github.com/vstorm-co/homebrew-agenticos) chooses the correct Mac installer:
+O [tap do Homebrew](https://github.com/vstorm-co/homebrew-agenticos) do projeto escolhe o instalador Mac correto:
 
 ```bash
 brew install --cask vstorm-co/agenticos/agenticos
 ```
 
-**After installing:** open AgenticOS, enter the HTTPS workspace address your team gave you and sign in. Connecting to an existing server needs no local Docker. To create a local workspace instead, choose the local-instance option in the wizard; that needs Docker.
+**Depois de instalar:** abra o AgenticOS, informe o endereço HTTPS do workspace que sua equipe lhe deu e entre. Conectar-se a um servidor existente não precisa de Docker local. Para criar um workspace local, escolha a opção de instância local no assistente; isso precisa de Docker.
 
-Mac builds are signed with Vstorm’s Developer ID and notarized by Apple, so a browser-downloaded DMG opens without a Gatekeeper warning. See the [installation guide](https://vstorm-co.github.io/agenticos/desktop/#installing-the-app).
+As compilações para Mac são assinadas com o Developer ID da Vstorm e autenticadas pela Apple, então um DMG baixado pelo navegador abre sem aviso do Gatekeeper. Veja o [guia de instalação](https://vstorm-co.github.io/agenticos/desktop/#installing-the-app).
 
-Beyond the console, desktop adds Quick Ask, local files and computer access with your consent, and local Claude Code / Codex. Under **Settings → Desktop app**, check the installed coding agents and sign in through their terminal. Choose one in **Chat controls**, grant a working folder full access and confirm the task in the native dialog. **My skills and instructions** is a separate, optional choice for each chat.
+Além do console, o desktop adiciona o Quick Ask, arquivos locais e acesso ao computador com seu consentimento, e Claude Code / Codex locais. Em **Configurações → Aplicativo desktop**, verifique os agentes de programação instalados e entre pelo terminal deles. Escolha um em **Controles do chat**, conceda acesso total a uma pasta de trabalho e confirme a tarefa na caixa de diálogo nativa. **Minhas skills e instruções** é uma escolha separada e opcional para cada chat.
 
-[Desktop setup and local agents](https://vstorm-co.github.io/agenticos/desktop/)
+[Configuração desktop e agentes locais](https://vstorm-co.github.io/agenticos/desktop/)
 
-### Use AgenticOS on your phone
+### Use o AgenticOS no seu celular
 
-**Available now without a build:** open your deployment's HTTPS address in a mobile browser and sign in. Use the install prompt on a supported browser; on iPhone, choose **Share → Add to Home Screen**. The console adapts to a phone, including chat, files and approvals.
+**Disponível agora sem compilação:** abra o endereço HTTPS da sua implantação em um navegador móvel e entre. Use o aviso de instalação em um navegador com suporte; no iPhone, escolha **Compartilhar → Adicionar à Tela de Início**. O console se adapta a um celular, incluindo chat, arquivos e aprovações.
 
-**iPhone:** get [AgenticOS on the App Store](https://apps.apple.com/app/agenticos-by-vstorm/id6841941462), then pair it from **Settings → Mobile app** or enter your deployment's address. It connects only to a server you or your organization runs.
+**iPhone:** obtenha o [AgenticOS na App Store](https://apps.apple.com/app/agenticos-by-vstorm/id6841941462), depois pareie-o em **Configurações → Aplicativo móvel** ou informe o endereço da sua implantação. Ele se conecta apenas a um servidor que você ou sua organização executa.
 
-**Android, or building it yourself:** the source is included in `mobile/`, with biometric locking, sharing, widgets and native notification integrations. Android is a **development build**, with no Google Play listing or supported release download. To build the native app, install Rust plus Xcode on macOS (iOS), or the Android SDK/NDK and JDK (Android), then:
+**Android, ou compilando você mesmo:** o código-fonte está incluído em `mobile/`, com bloqueio biométrico, compartilhamento, widgets e integrações nativas de notificação. O Android é uma **compilação de desenvolvimento**, sem listagem no Google Play nem download de versão com suporte. Para compilar o aplicativo nativo, instale Rust mais Xcode no macOS (iOS), ou o SDK/NDK do Android e o JDK (Android), depois:
 
 ```bash
 cd mobile
@@ -372,285 +375,285 @@ bun run ios        # iOS development on macOS
 # or: bun run android
 ```
 
-Install with your own platform signing/provisioning where required. Enter a server address reachable from the phone, or pair from **Settings → Mobile app** using the one-time QR code and confirm the account. `localhost` on a phone refers to the phone itself. Native push needs the deployment's platform-specific configuration; the [mobile guide](https://vstorm-co.github.io/agenticos/mobile/) covers build prerequisites, pairing and notifications.
+Instale com sua própria assinatura/provisionamento de plataforma quando necessário. Informe um endereço de servidor acessível a partir do celular, ou pareie em **Configurações → Aplicativo móvel** usando o código QR de uso único e confirme a conta. `localhost` em um celular se refere ao próprio celular. As notificações push nativas precisam da configuração específica da plataforma da implantação; o [guia móvel](https://vstorm-co.github.io/agenticos/mobile/) cobre pré-requisitos de compilação, pareamento e notificações.
 
-## 🔌 Connect the apps your team already uses
+## 🔌 Conecte os aplicativos que sua equipe já usa
 
-AgenticOS connects agents to the models, chat tools, business apps and document stores a company already uses, so an agent can read a Notion brief, search SharePoint documents or answer in Slack under the same access rules and budget.
+O AgenticOS conecta agentes aos modelos, ferramentas de chat, aplicativos de negócio e armazenamentos de documentos que uma empresa já usa, para que um agente possa ler um briefing no Notion, pesquisar documentos no SharePoint ou responder no Slack sob as mesmas regras de acesso e o mesmo orçamento.
 
-<a href="docs/assets/readme/integrations-hub.webp"><img src="docs/assets/readme/integrations-hub.webp" alt="Agents connect to your models, tools, channels and document sources. You control access to each connection." width="100%"></a>
+<a href="docs/assets/readme/integrations-hub.webp"><img src="docs/assets/readme/integrations-hub.webp" alt="Os agentes se conectam aos seus modelos, ferramentas, canais e fontes de documentos. Você controla o acesso a cada conexão." width="100%"></a>
 
-| Connect | How | Read |
+| Conectar | Como | Leia |
 |---|---|---|
-| **Chat tools** | Publish an agent to Slack, Mattermost, Telegram or WhatsApp, a website widget, a hosted page, the API or a WebSocket | [Channels](https://vstorm-co.github.io/agenticos/channels/) |
-| **Business tools** | **4,700+ MCP servers** in the gallery (Notion, GitHub, Jira, HubSpot, Stripe…) and your own servers; choose which tools each agent may call | [MCP](https://vstorm-co.github.io/agenticos/mcp/) |
-| **Documents** | Sync Google Drive, S3/MinIO, Git repositories, websites, SharePoint, OneDrive and Dropbox into knowledge bases | [Sync sources](https://vstorm-co.github.io/agenticos/howto/configure-sync-sources/) |
-| **Events** | Start agents on a schedule, a new GitHub issue, a Gmail message or a signed webhook | [Routines](https://vstorm-co.github.io/agenticos/triggers/) |
-| **Models** | 28 providers, your ChatGPT subscription, your cloud contract (Azure, Bedrock, Vertex) or local models (Ollama, vLLM) | [Models](https://vstorm-co.github.io/agenticos/models/) |
+| **Ferramentas de chat** | Publique um agente no Slack, Mattermost, Telegram ou WhatsApp, um widget de site, uma página hospedada, a API ou um WebSocket | [Canais](https://vstorm-co.github.io/agenticos/channels/) |
+| **Ferramentas de negócio** | **Mais de 4.700 servidores MCP** na galeria (Notion, GitHub, Jira, HubSpot, Stripe…) e seus próprios servidores; escolha quais ferramentas cada agente pode chamar | [MCP](https://vstorm-co.github.io/agenticos/mcp/) |
+| **Documentos** | Sincronize Google Drive, S3/MinIO, repositórios Git, sites, SharePoint, OneDrive e Dropbox em bases de conhecimento | [Fontes de sincronização](https://vstorm-co.github.io/agenticos/howto/configure-sync-sources/) |
+| **Eventos** | Inicie agentes em um agendamento, uma issue nova do GitHub, uma mensagem do Gmail ou um webhook assinado | [Rotinas](https://vstorm-co.github.io/agenticos/triggers/) |
+| **Modelos** | 28 provedores, sua assinatura do ChatGPT, seu contrato de nuvem (Azure, Bedrock, Vertex) ou modelos locais (Ollama, vLLM) | [Modelos](https://vstorm-co.github.io/agenticos/models/) |
 
-<sub>Registry listings are publisher-provided metadata; each connection needs its own setup and access review. Outlook email and calendar connect through a third-party MCP service. Logos identify connection options and do not imply a partnership.</sub>
+<sub>As listagens do registro são metadados fornecidos pelos publicadores; cada conexão precisa da sua própria configuração e revisão de acesso. O e-mail e o calendário do Outlook se conectam por um serviço MCP de terceiros. Os logotipos identificam opções de conexão e não implicam parceria.</sub>
 
-## 🧩 Build, share and operate
+## 🧩 Construa, compartilhe e opere
 
-### 🤖 Build agents your team can reuse
+### 🤖 Construa agentes que sua equipe pode reutilizar
 
-Choose an agent's model, instructions and tools in the browser. Publish a version for colleagues to use; inspect earlier versions and roll back when needed. Keep specialized agents for research, reporting, coding or operations in one catalog.
+Escolha o modelo, as instruções e as ferramentas de um agente no navegador. Publique uma versão para os colegas usarem; inspecione versões anteriores e reverta quando necessário. Mantenha agentes especializados em pesquisa, relatórios, programação ou operações em um catálogo.
 
-<img src="docs/assets/readme/builder-annotated.webp" alt="The agent builder with four numbered areas: name and status, tabs, instructions and model." width="100%">
+<img src="docs/assets/readme/builder-annotated.webp" alt="O construtor de agentes com quatro áreas numeradas: nome e status, abas, instruções e modelo." width="100%">
 
-The agent builder has four areas: **(1)** the name and publishing status, where a draft stays private until you publish a version; **(2)** tabs for the toolbox, MCP servers, limits, availability and version history; **(3)** the instructions, written in plain language like a brief for a new colleague; and **(4)** the model, chosen per agent from your configured providers.
+O construtor de agentes tem quatro áreas: **(1)** o nome e o status de publicação, onde um rascunho fica privado até você publicar uma versão; **(2)** abas para a caixa de ferramentas, servidores MCP, limites, disponibilidade e histórico de versões; **(3)** as instruções, escritas em linguagem simples como um briefing para um colega novo; e **(4)** o modelo, escolhido por agente entre seus provedores configurados.
 
-Colleagues can use a published agent in **web chat, Slack, Mattermost, Telegram or WhatsApp** when those channels are configured, on a **website widget** or a **hosted page**, or through the **API** and **WebSocket**. [Build an agent](https://vstorm-co.github.io/agenticos/first-agent/) · [Connect a channel](https://vstorm-co.github.io/agenticos/channels/)
+Os colegas podem usar um agente publicado no **chat web, Slack, Mattermost, Telegram ou WhatsApp** quando esses canais estiverem configurados, em um **widget de site** ou uma **página hospedada**, ou pela **API** e pelo **WebSocket**. [Construa um agente](https://vstorm-co.github.io/agenticos/first-agent/) · [Conecte um canal](https://vstorm-co.github.io/agenticos/channels/)
 
-### 📂 Work with files and code
+### 📂 Trabalhar com arquivos e código
 
-Ask an agent to analyze a spreadsheet, produce a chart, prepare a document or work on a repository. With a container-backed sandbox configured and command execution enabled, it can **read and edit files, run shell commands, and execute Python or JavaScript**. The bundled workbench includes data, charting and document tools, including LibreOffice.
+Peça a um agente para analisar uma planilha, produzir um gráfico, preparar um documento ou trabalhar em um repositório. Com uma sandbox baseada em contêiner configurada e a execução de comandos ativada, ele pode **ler e editar arquivos, executar comandos de shell e executar Python ou JavaScript**. A bancada incluída traz ferramentas de dados, gráficos e documentos, incluindo o LibreOffice.
 
-If you use [Claude Code](https://code.claude.com/docs/en/overview) or [Codex](https://developers.openai.com/codex/cli/), the file-and-command workflow will feel familiar. AgenticOS brings that kind of work into a shared, self-hosted layer with company knowledge, reusable agents and organization access controls. What an agent can accomplish depends on its model, enabled tools and instructions. [Sandbox configuration](https://vstorm-co.github.io/agenticos/sandbox/)
+Se você usa o [Claude Code](https://code.claude.com/docs/en/overview) ou o [Codex](https://developers.openai.com/codex/cli/), o fluxo de trabalho com arquivos e comandos vai parecer familiar. O AgenticOS traz esse tipo de trabalho para uma camada compartilhada e auto-hospedada, com conhecimento da empresa, agentes reutilizáveis e controles de acesso da organização. O que um agente consegue realizar depende do modelo dele, das ferramentas ativadas e das instruções. [Configuração da sandbox](https://vstorm-co.github.io/agenticos/sandbox/)
 
-### 🧠 Teach agents how your team works
+### 🧠 Ensine aos agentes como sua equipe trabalha
 
-- **Skills** hold reusable procedures: how to review code, write a report or research a market. Maintain them once and reuse them across agents.
-- **Context** holds standing knowledge such as a glossary, policy or brand voice. Include it in the prompt or let the agent read it on demand.
-- **Knowledge bases (RAG)** make uploaded documents searchable. Choose parsing options, inspect processing status and chunks, or sync them from a source listed below.
+- **Skills** guardam procedimentos reutilizáveis: como revisar código, escrever um relatório ou pesquisar um mercado. Mantenha-as uma vez e reutilize-as entre agentes.
+- **Contexto** guarda conhecimento permanente, como um glossário, uma política ou a voz da marca. Inclua-o no prompt ou deixe o agente lê-lo sob demanda.
+- **Bases de conhecimento (RAG)** tornam os documentos enviados pesquisáveis. Escolha opções de análise, inspecione o status de processamento e os trechos, ou sincronize-as a partir de uma fonte listada abaixo.
 
-<img src="docs/assets/readme/rag-pipeline.webp" alt="From a file to a cited answer: sources, read, split, embed, answer." width="100%">
+<img src="docs/assets/readme/rag-pipeline.webp" alt="De um arquivo a uma resposta citada: fontes, leitura, divisão, embedding, resposta." width="100%">
 
-**How retrieval-augmented generation (RAG) works in AgenticOS:** documents are uploaded or synced from Google Drive, S3/MinIO, Git, websites, SharePoint, OneDrive or Dropbox. They are read by a parser: PyMuPDF and LiteParse run locally, with OCR for scans, while LlamaParse is a cloud service. Documents are then split into chunks, embedded with an OpenAI, OpenRouter or local Ollama model, and stored in PostgreSQL with pgvector. At question time the agent searches the vectors with filters and answers with citations.
+**Como a geração aumentada por recuperação (RAG) funciona no AgenticOS:** os documentos são enviados ou sincronizados do Google Drive, S3/MinIO, Git, sites, SharePoint, OneDrive ou Dropbox. Eles são lidos por um analisador: PyMuPDF e LiteParse rodam localmente, com OCR para digitalizações, enquanto o LlamaParse é um serviço em nuvem. Os documentos são então divididos em trechos, incorporados com um modelo da OpenAI, do OpenRouter ou local do Ollama, e armazenados no PostgreSQL com pgvector. No momento da pergunta, o agente pesquisa os vetores com filtros e responde com citações.
 
-[Skills](https://vstorm-co.github.io/agenticos/skills/) · [Context](https://vstorm-co.github.io/agenticos/context/) · [Document processing](https://vstorm-co.github.io/agenticos/file-processing/) · [Sync sources](https://vstorm-co.github.io/agenticos/howto/configure-sync-sources/)
+[Skills](https://vstorm-co.github.io/agenticos/skills/) · [Contexto](https://vstorm-co.github.io/agenticos/context/) · [Processamento de documentos](https://vstorm-co.github.io/agenticos/file-processing/) · [Fontes de sincronização](https://vstorm-co.github.io/agenticos/howto/configure-sync-sources/)
 
-### 🎨 Publish results as interactive pages
+### 🎨 Publique resultados como páginas interativas
 
-Agents can publish reports, interactive comparisons and small dashboards as **apps**. Choose who can open them; updates keep the same link and earlier versions remain readable. Public links can expire, require a password or restrict which sites may embed them. [Share an app](https://vstorm-co.github.io/agenticos/artifacts/)
+Os agentes podem publicar relatórios, comparações interativas e painéis pequenos como **aplicativos**. Escolha quem pode abri-los; as atualizações mantêm o mesmo link e as versões anteriores continuam legíveis. Links públicos podem expirar, exigir uma senha ou restringir quais sites podem incorporá-los. [Compartilhe um aplicativo](https://vstorm-co.github.io/agenticos/artifacts/)
 
-### 📊 Track runs, costs and approvals
+### 📊 Acompanhe execuções, custos e aprovações
 
-<img src="docs/assets/readme/dashboard-annotated.webp" alt="The dashboard with six numbered sections: time range, at a glance, runs over time, outcomes, decisions waiting and recent failures." width="100%">
+<img src="docs/assets/readme/dashboard-annotated.webp" alt="O painel com seis seções numeradas: período, visão geral, execuções ao longo do tempo, resultados, decisões aguardando e falhas recentes." width="100%">
 
-The dashboard answers six questions for a chosen period: how many runs there were, how many finished, what they cost and how many people used agents; how runs changed over time; what failed, waited for approval or was stopped by a budget; where runs came from; and which agents people actually use.
+O painel responde a seis perguntas para um período escolhido: quantas execuções houve, quantas terminaram, quanto custaram e quantas pessoas usaram agentes; como as execuções mudaram ao longo do tempo; o que falhou, aguardou aprovação ou foi interrompido por um orçamento; de onde vieram as execuções; e quais agentes as pessoas realmente usam.
 
-Customize the **dashboard** around your work. **Activity** lets you inspect runs and tool calls, compare agent versions and export records. **Budgets** per agent and organization are checked before each model request. **Approval policies** make sensitive tools wait for a person, and **routines** repeat work on schedules or events such as a new GitHub issue, a Gmail message or a signed webhook. [Run history, budgets and approvals](https://vstorm-co.github.io/agenticos/governance/) · [Routines](https://vstorm-co.github.io/agenticos/triggers/)
+Personalize o **painel** ao redor do seu trabalho. A **Atividade** permite inspecionar execuções e chamadas de ferramentas, comparar versões de agentes e exportar registros. Os **Orçamentos** por agente e organização são verificados antes de cada solicitação ao modelo. As **políticas de aprovação** fazem ferramentas sensíveis aguardarem uma pessoa, e as **rotinas** repetem trabalhos em agendamentos ou eventos, como uma issue nova do GitHub, uma mensagem do Gmail ou um webhook assinado. [Histórico de execuções, orçamentos e aprovações](https://vstorm-co.github.io/agenticos/governance/) · [Rotinas](https://vstorm-co.github.io/agenticos/triggers/)
 
-### 👥 Organize teams with roles and groups
+### 👥 Organize equipes com papéis e grupos
 
-**Roles define what people may do. Groups define who you share with.** Use roles such as Builder, Operator, Member and Viewer, then create departments or working groups such as Operations, Engineering, Finance and Research. Share an agent, skill, collection, context file or app with a group in one step, or limit it to chosen departments when you create it. [Departments and groups](https://vstorm-co.github.io/agenticos/departments/)
+**Os papéis definem o que as pessoas podem fazer. Os grupos definem com quem você compartilha.** Use papéis como Builder, Operator, Member e Viewer, depois crie departamentos ou grupos de trabalho como Operações, Engenharia, Financeiro e Pesquisa. Compartilhe um agente, skill, coleção, arquivo de contexto ou aplicativo com um grupo em uma etapa, ou limite-o a departamentos escolhidos quando criá-lo. [Departamentos e grupos](https://vstorm-co.github.io/agenticos/departments/)
 
-Bring existing company accounts through **OIDC single sign-on** (Entra ID, Okta, Keycloak and others), **LDAP directory login** or **Kerberos integrated Windows sign-in**. **Directory mappings** connect directory groups to a role and a group at sign-in. [Roles and permissions](https://vstorm-co.github.io/agenticos/permissions/) · [Directory sign-in](https://vstorm-co.github.io/agenticos/directory/)
+Traga contas existentes da empresa por **login único OIDC** (Entra ID, Okta, Keycloak e outros), **login de diretório LDAP** ou **login integrado do Windows com Kerberos**. Os **mapeamentos de diretório** conectam grupos do diretório a um papel e a um grupo na entrada. [Papéis e permissões](https://vstorm-co.github.io/agenticos/permissions/) · [Login de diretório](https://vstorm-co.github.io/agenticos/directory/)
 
-## 🧭 Find your path
+## 🧭 Encontre seu caminho
 
-Building on it? Go to [For developers and operators](#for-developers-and-operators).
+Vai construir sobre ele? Vá para [Para desenvolvedores e operadores](#para-desenvolvedores-e-operadores).
 
 <details>
-<summary><b>Deciding whether to adopt it</b>: the problem it solves, what it takes, how to start</summary>
+<summary><b>Decidindo se deve adotá-lo</b>: o problema que ele resolve, o que exige, como começar</summary>
 
 <br>
 
-| The question your teams cannot answer today | How AgenticOS answers it |
+| A pergunta que suas equipes não conseguem responder hoje | Como o AgenticOS responde |
 |---|---|
-| Who may use which data? | Roles, department groups and per-resource sharing, with company sign-in |
-| What does it cost? | Monthly budgets per agent and organization, checked before each model request |
-| Who approved that action? | Sensitive tools wait for a person; every decision is recorded |
-| Where does our data go? | You run AgenticOS and choose each model, parser and tool it may reach |
+| Quem pode usar quais dados? | Papéis, grupos de departamentos e compartilhamento por recurso, com login da empresa |
+| Quanto custa? | Orçamentos mensais por agente e organização, verificados antes de cada solicitação ao modelo |
+| Quem aprovou aquela ação? | Ferramentas sensíveis aguardam uma pessoa; cada decisão é registrada |
+| Para onde vão nossos dados? | Você executa o AgenticOS e escolhe cada modelo, analisador e ferramenta que ele pode alcançar |
 
-**What it takes:** a host (4 vCPU, 8 GB RAM), someone to operate the deployment, and subject experts who maintain instructions and documents. Costs are model usage, infrastructure, external services and people's time; the software is Apache-2.0, commercial use included.
+**O que exige:** um host (4 vCPU, 8 GB de RAM), alguém para operar a implantação e especialistas que mantenham instruções e documentos. Os custos são uso de modelos, infraestrutura, serviços externos e tempo das pessoas; o software é Apache-2.0, uso comercial incluído.
 
-**How to start:** choose one repeated task and the person who will judge the answers, set it up with the model and access rules you choose, and check it against measures agreed beforehand. [Plan a rollout](https://vstorm-co.github.io/agenticos/rollout/) · [Compare approaches](https://vstorm-co.github.io/agenticos/about/comparison/)
+**Como começar:** escolha uma tarefa repetida e a pessoa que julgará as respostas, configure-a com o modelo e as regras de acesso que você escolher, e verifique-a contra medidas combinadas antes. [Planeje uma implantação](https://vstorm-co.github.io/agenticos/rollout/) · [Compare abordagens](https://vstorm-co.github.io/agenticos/about/comparison/)
 
 </details>
 
 <details>
-<summary><b>Reviewing security</b>: data flows, identity, controls, what stays with your IT</summary>
+<summary><b>Revisando a segurança</b>: fluxos de dados, identidade, controles, o que fica com a sua TI</summary>
 
 <br>
 
-<img src="docs/assets/readme/security-layers.webp" alt="Six security layers: vault, sandboxes, apps, audit log, sessions and traffic, data hygiene." width="100%">
+<img src="docs/assets/readme/security-layers.webp" alt="Seis camadas de segurança: cofre, sandboxes, aplicativos, registro de auditoria, sessões e tráfego, higiene de dados." width="100%">
 
-Security is layered. Credentials sit in an envelope-encrypted vault. Code runs in isolated sandboxes. Published pages are sandboxed. Every organisation has a hash-chained audit log. Sessions are short-lived and revocable, and rate limits apply. Logs are redacted and data is swept on a retention schedule.
+A segurança é em camadas. As credenciais ficam em um cofre com criptografia de envelope. O código roda em sandboxes isoladas. As páginas publicadas ficam em sandbox. Cada organização tem um registro de auditoria encadeado por hash. As sessões têm vida curta e são revogáveis, e limites de taxa se aplicam. Os logs são mascarados e os dados são varridos em um agendamento de retenção.
 
-| Outbound destination | Used when | Local alternative |
+| Destino de saída | Usado quando | Alternativa local |
 |---|---|---|
-| Model provider | Every agent run | Ollama, vLLM or LM Studio on your hardware |
-| Embedding provider | Indexing and searching documents | Local Ollama embedding models |
-| LlamaParse | Collections set to that parser | PyMuPDF or LiteParse, both local |
-| Web search | Agents with web search enabled | Turn the capability off |
-| MCP servers, chat channels | Only those you connect | Self-hosted servers, web chat |
-| Logfire tracing | Only when a token is configured | Built-in run history |
+| Provedor de modelos | Cada execução de agente | Ollama, vLLM ou LM Studio no seu hardware |
+| Provedor de embeddings | Indexação e pesquisa de documentos | Modelos locais de embedding do Ollama |
+| LlamaParse | Coleções definidas com esse analisador | PyMuPDF ou LiteParse, ambos locais |
+| Pesquisa na web | Agentes com pesquisa na web ativada | Desligue a capacidade |
+| Servidores MCP, canais de chat | Apenas os que você conectar | Servidores auto-hospedados, chat web |
+| Rastreamento Logfire | Apenas quando um token está configurado | Histórico de execuções integrado |
 
-- **Vault:** a data key per secret, wrapped per organization and key version; master keys rotate; values are never shown again.
-- **Sandboxes:** the API holds no Docker socket; containers get no network unless needed, with CPU, process and time limits; gVisor optional.
-- **Audit log:** hash-chained per organization, verifiable and exportable.
-- **HIPAA profile:** [`deploy/profiles/hipaa/`](deploy/profiles/hipaa/) and `agenticos cmd doctor --profile hipaa` check a running deployment against the §164.312 technical safeguards. It is a configuration check, not a certification. [What it does not claim](https://vstorm-co.github.io/agenticos/security/#the-hipaa-profile-and-what-it-does-not-claim)
-- **Stays with your IT:** disk encryption at rest, egress firewall, MFA through your identity provider (no native MFA, SAML or SCIM), and backups that include the vault key.
+- **Cofre:** uma chave de dados por segredo, envelopada por organização e versão de chave; as chaves mestras rotacionam; os valores nunca são mostrados de novo.
+- **Sandboxes:** a API não guarda nenhum socket do Docker; os contêineres não recebem rede a menos que precisem, com limites de CPU, processos e tempo; gVisor opcional.
+- **Registro de auditoria:** encadeado por hash por organização, verificável e exportável.
+- **Perfil HIPAA:** [`deploy/profiles/hipaa/`](deploy/profiles/hipaa/) e `agenticos cmd doctor --profile hipaa` verificam uma implantação em execução contra as salvaguardas técnicas do §164.312. É uma verificação de configuração, não uma certificação. [O que ele não afirma](https://vstorm-co.github.io/agenticos/security/#the-hipaa-profile-and-what-it-does-not-claim)
+- **Fica com a sua TI:** criptografia de disco em repouso, firewall de saída, MFA pelo seu provedor de identidade (sem MFA nativo, SAML ou SCIM) e backups que incluem a chave do cofre.
 
-[Security and data flows](https://vstorm-co.github.io/agenticos/security/) · [Data protection](https://vstorm-co.github.io/agenticos/data-protection/) · [Secrets](https://vstorm-co.github.io/agenticos/secrets/) · [SECURITY.md](SECURITY.md)
+[Segurança e fluxos de dados](https://vstorm-co.github.io/agenticos/security/) · [Proteção de dados](https://vstorm-co.github.io/agenticos/data-protection/) · [Segredos](https://vstorm-co.github.io/agenticos/secrets/) · [SECURITY.md](SECURITY.md)
 
 </details>
 
 <details>
-<summary><b>Looking for a first task</b>: 30 tutorials, each with a check you can run</summary>
+<summary><b>Procurando uma primeira tarefa</b>: 30 tutoriais, cada um com uma verificação que você pode executar</summary>
 
 <br>
 
-<img src="docs/assets/readme/first-tasks.webp" alt="30 AgenticOS tutorials cover documents, questions and replies, research, automation, writing and redaction." width="100%">
+<img src="docs/assets/readme/first-tasks.webp" alt="30 tutoriais do AgenticOS cobrem documentos, perguntas e respostas, pesquisa, automação, escrita e mascaramento." width="100%">
 
-[All tutorials](https://vstorm-co.github.io/agenticos/use-cases/). 24 have a reference run by the maintainers; they are starting points, not customer results.
+[Todos os tutoriais](https://vstorm-co.github.io/agenticos/use-cases/). 24 têm uma execução de referência dos mantenedores; são pontos de partida, não resultados de clientes.
 
 </details>
 
-## 📦 What ships today
+## 📦 O que já vem pronto hoje
 
-<img src="docs/assets/readme/capabilities.webp" alt="Selected built-in capabilities in six groups: knowledge and memory, web, files code and output, how it works, safety and limits, chat channels." width="100%">
+<img src="docs/assets/readme/capabilities.webp" alt="Capacidades integradas selecionadas em seis grupos: conhecimento e memória, web, arquivos código e saída, como funciona, segurança e limites, canais de chat." width="100%">
 
 <details>
-<summary>All 37 built-in capabilities, as text</summary>
+<summary>Todas as 37 capacidades integradas, em texto</summary>
 
-- **Knowledge and memory:** knowledge search with citations, skills, context, memory, past conversations.
-- **Web:** web search (DuckDuckGo by default; Tavily, Brave or Exa with a key), reading web pages, a web browser the agent drives and you can take over, and computer use with your permission.
-- **Files, code and output:** calculations in Python, a sandbox with files and a shell, a coding agent that hands work to Claude Code or Codex, charts, drawings (diagrams, calculators, 3D scenes), image generation (OpenAI or Google), speech (OpenAI, ElevenLabs or Google), video clips (Google, BytePlus, xAI or Alibaba), command watches, Tables, Workflows and apps.
-- **How it works:** subagents, planning, thinking, work while tools run, tool search, date and time, instruction reminders, asking the user, drafts and follow-up suggestions.
-- **Safety and limits:** guardrails that redact secrets and personal data, long conversations, media offload, tool output limits.
-- **Chat channels:** chat channel lookup for Slack, Telegram and Mattermost bots.
+- **Conhecimento e memória:** pesquisa de conhecimento com citações, skills, contexto, memória, conversas anteriores.
+- **Web:** pesquisa na web (DuckDuckGo por padrão; Tavily, Brave ou Exa com uma chave), leitura de páginas web, um navegador web que o agente conduz e você pode assumir, e uso do computador com sua permissão.
+- **Arquivos, código e saída:** cálculos em Python, uma sandbox com arquivos e um shell, um agente de programação que passa trabalho para o Claude Code ou o Codex, gráficos, desenhos (diagramas, calculadoras, cenas 3D), geração de imagens (OpenAI ou Google), fala (OpenAI, ElevenLabs ou Google), clipes de vídeo (Google, BytePlus, xAI ou Alibaba), monitores de comandos, Tabelas, Workflows e aplicativos.
+- **Como funciona:** subagentes, planejamento, raciocínio, trabalho enquanto as ferramentas rodam, pesquisa de ferramentas, data e hora, lembretes de instruções, perguntar ao usuário, rascunhos e sugestões de acompanhamento.
+- **Segurança e limites:** barreiras de proteção que mascaram segredos e dados pessoais, conversas longas, descarregamento de mídia, limites de saída de ferramentas.
+- **Canais de chat:** consulta de canais de chat para bots do Slack, Telegram e Mattermost.
 
-Plus any tool from a connected MCP server, and capabilities your engineers add in typed Python. [Capability reference](https://vstorm-co.github.io/agenticos/reference/capabilities/)
+Mais qualquer ferramenta de um servidor MCP conectado, e capacidades que seus engenheiros adicionam em Python tipado. [Referência de capacidades](https://vstorm-co.github.io/agenticos/reference/capabilities/)
 
 </details>
 
 <details>
-<summary>Where agents answer, and which models they use</summary>
+<summary>Onde os agentes respondem, e quais modelos usam</summary>
 
-<img src="docs/assets/readme/eight-surfaces.webp" alt="Use the same agent in web chat, a messaging app or an internal tool connected through the API." width="100%">
-<img src="docs/assets/readme/model-providers.webp" alt="Model options include hosted providers, subscriptions, cloud contracts and models on your hardware." width="100%">
+<img src="docs/assets/readme/eight-surfaces.webp" alt="Use o mesmo agente no chat web, em um aplicativo de mensagens ou em uma ferramenta interna conectada pela API." width="100%">
+<img src="docs/assets/readme/model-providers.webp" alt="As opções de modelos incluem provedores hospedados, assinaturas, contratos de nuvem e modelos no seu hardware." width="100%">
 
-**Where agents answer:** web chat, a website widget, a hosted page, the HTTP API, a streaming WebSocket, Slack, Teams, Discord, Mattermost, Telegram and WhatsApp.
+**Onde os agentes respondem:** chat web, um widget de site, uma página hospedada, a API HTTP, um WebSocket de streaming, Slack, Teams, Discord, Mattermost, Telegram e WhatsApp.
 
-**Model providers:**
-- **Hosted (22):** OpenAI, Anthropic, Google Gemini, OpenRouter, Mistral, DeepSeek, xAI, Cohere, Groq, Cerebras, Together, Fireworks, Hugging Face, GitHub Models, Alibaba, Moonshot, Z.AI, Nebius, OVHcloud, SambaNova, Heroku and Vercel AI Gateway.
-- **Your subscription:** ChatGPT, through Codex, after one sign-in.
-- **Through your cloud contract:** Azure OpenAI, AWS Bedrock and Google Vertex AI.
-- **Self-hosted:** Ollama and LiteLLM, plus vLLM and LM Studio through an OpenAI-compatible endpoint.
+**Provedores de modelos:**
+- **Hospedados (22):** OpenAI, Anthropic, Google Gemini, OpenRouter, Mistral, DeepSeek, xAI, Cohere, Groq, Cerebras, Together, Fireworks, Hugging Face, GitHub Models, Alibaba, Moonshot, Z.AI, Nebius, OVHcloud, SambaNova, Heroku e Vercel AI Gateway.
+- **Sua assinatura:** ChatGPT, pelo Codex, depois de uma entrada.
+- **Pelo seu contrato de nuvem:** Azure OpenAI, AWS Bedrock e Google Vertex AI.
+- **Auto-hospedados:** Ollama e LiteLLM, mais vLLM e LM Studio por um endpoint compatível com OpenAI.
 
 </details>
 
-## 🆚 How it compares
+## 🆚 Como ele se compara
 
-| | Where it runs | Source | Models |
+| | Onde roda | Código-fonte | Modelos |
 |---|---|---|---|
-| **AgenticOS** | **Your infrastructure** | **Apache-2.0** | **28 providers, including local ones and your ChatGPT plan** |
-| OpenAI dots | OpenAI's cloud | Proprietary | OpenAI only |
-| Grok Bot | xAI's cloud | Proprietary | Grok only |
-| Viktor | Viktor's cloud | Proprietary | OpenAI, Anthropic, Google, Kimi |
-| n8n | Self-hosted or n8n Cloud | Sustainable Use License | Many, including Ollama |
+| **AgenticOS** | **Sua infraestrutura** | **Apache-2.0** | **28 provedores, incluindo locais e seu plano ChatGPT** |
+| OpenAI dots | Nuvem da OpenAI | Proprietário | Apenas OpenAI |
+| Grok Bot | Nuvem da xAI | Proprietário | Apenas Grok |
+| Viktor | Nuvem do Viktor | Proprietário | OpenAI, Anthropic, Google, Kimi |
+| n8n | Auto-hospedado ou n8n Cloud | Sustainable Use License | Muitos, incluindo Ollama |
 
-AI teammates are arriving in every vendor's cloud. AgenticOS is the one you run yourself, on any model, with the source open. [Every comparison, in detail](https://vstorm-co.github.io/agenticos/about/comparison/).
+Colegas de IA estão chegando na nuvem de todos os fornecedores. O AgenticOS é o que você mesmo executa, em qualquer modelo, com o código-fonte aberto. [Cada comparação, em detalhe](https://vstorm-co.github.io/agenticos/about/comparison/).
 
-## 🎯 Is AgenticOS the right fit?
+## 🎯 O AgenticOS é a escolha certa?
 
-Choose it when a team has repeated document or tool-based work, subject experts who can maintain the instructions, and someone responsible for operating a self-hosted deployment. Know where it stops today:
+Escolha-o quando uma equipe tem trabalho repetido com documentos ou ferramentas, especialistas que conseguem manter as instruções e alguém responsável por operar uma implantação auto-hospedada. Saiba onde ele para hoje:
 
-Source-system permissions are not mirrored automatically; an agent can lend its bound knowledge to its users. Self-hosting also requires an operator, and model quality, tool configuration and workload determine results. Read the current [limits and tradeoffs](https://vstorm-co.github.io/agenticos/about/comparison/#what-agenticos-does-not-do-yet).
+As permissões do sistema de origem não são espelhadas automaticamente; um agente pode emprestar seu conhecimento vinculado aos seus usuários. A auto-hospedagem também exige um operador, e a qualidade do modelo, a configuração das ferramentas e a carga de trabalho determinam os resultados. Leia os [limites e compensações](https://vstorm-co.github.io/agenticos/about/comparison/#what-agenticos-does-not-do-yet) atuais.
 
-## 🔐 Own your deployment, models and access
+## 🔐 Seja dono da sua implantação, dos modelos e do acesso
 
-**Sovereign means control over deployment, model providers, data flows and agent access.** AgenticOS is Apache-2.0 software you can inspect, modify and operate.
+**Soberano significa controle sobre implantação, provedores de modelos, fluxos de dados e acesso dos agentes.** O AgenticOS é um software Apache-2.0 que você pode inspecionar, modificar e operar.
 
-<img src="docs/assets/readme/sovereignty.webp" alt="Two deployment options: AgenticOS self-hosted with hosted models under your own contract, or fully local with open models through Ollama or vLLM." width="100%">
+<img src="docs/assets/readme/sovereignty.webp" alt="Duas opções de implantação: AgenticOS auto-hospedado com modelos hospedados sob seu próprio contrato, ou totalmente local com modelos abertos pelo Ollama ou vLLM." width="100%">
 
-There are two common setups. **Self-hosted, with hosted models:** AgenticOS, documents, vectors and logs run on your servers, and models come from a provider under your own contract and keys. **Fully local:** the same layer with open models through Ollama or vLLM on your hardware, plus local parsers and tools. Self-hosting the console does not make every model, parser or tool local, so review each destination you configure. [Configure models](https://vstorm-co.github.io/agenticos/models/) · [Security and data flows](https://vstorm-co.github.io/agenticos/security/)
+Há duas configurações comuns. **Auto-hospedado, com modelos hospedados:** o AgenticOS, documentos, vetores e logs rodam nos seus servidores, e os modelos vêm de um provedor sob seu próprio contrato e suas chaves. **Totalmente local:** a mesma camada com modelos abertos pelo Ollama ou vLLM no seu hardware, mais analisadores e ferramentas locais. Auto-hospedar o console não torna cada modelo, analisador ou ferramenta local, então revise cada destino que você configurar. [Configure modelos](https://vstorm-co.github.io/agenticos/models/) · [Segurança e fluxos de dados](https://vstorm-co.github.io/agenticos/security/)
 
-## For developers and operators
+## Para desenvolvedores e operadores
 
-AgenticOS is built with FastAPI, Pydantic AI, PostgreSQL with pgvector, Redis and Next.js. Engineers add capabilities, sync connectors and MCP catalog entries in typed Python; teams compose agents from the registered capabilities in the console.
+O AgenticOS é construído com FastAPI, Pydantic AI, PostgreSQL com pgvector, Redis e Next.js. Os engenheiros adicionam capacidades, conectores de sincronização e itens do catálogo MCP em Python tipado; as equipes compõem agentes a partir das capacidades registradas no console.
 
-| Layer | What runs there |
+| Camada | O que roda ali |
 |---|---|
 | Console | Next.js |
 | API | FastAPI |
-| Agent runtime | [Pydantic AI](https://ai.pydantic.dev) and [pydantic-ai-harness](https://pydantic.dev/docs/ai/harness/), one runner behind every surface |
-| Background work | A job queue in PostgreSQL, served by `python -m app.worker` |
-| Data | PostgreSQL with pgvector |
-| Code execution | Containers started by `sandboxd` |
+| Runtime do agente | [Pydantic AI](https://ai.pydantic.dev) e [pydantic-ai-harness](https://pydantic.dev/docs/ai/harness/), um executor atrás de cada superfície |
+| Trabalho em segundo plano | Uma fila de trabalhos no PostgreSQL, servida por `python -m app.worker` |
+| Dados | PostgreSQL com pgvector |
+| Execução de código | Contêineres iniciados pelo `sandboxd` |
 
-Call a published agent with `POST /api/v1/agents/{id}/run` as an authenticated member, or stream tokens over the WebSocket.
+Chame um agente publicado com `POST /api/v1/agents/{id}/run` como membro autenticado, ou transmita tokens pelo WebSocket.
 
-[Architecture](https://vstorm-co.github.io/agenticos/architecture/) · [API](https://vstorm-co.github.io/agenticos/api/) · [Add a capability](https://vstorm-co.github.io/agenticos/howto/add-capability/) · [Capability reference](https://vstorm-co.github.io/agenticos/reference/capabilities/) · [Contributing](https://vstorm-co.github.io/agenticos/help/)
+[Arquitetura](https://vstorm-co.github.io/agenticos/architecture/) · [API](https://vstorm-co.github.io/agenticos/api/) · [Adicione uma capacidade](https://vstorm-co.github.io/agenticos/howto/add-capability/) · [Referência de capacidades](https://vstorm-co.github.io/agenticos/reference/capabilities/) · [Contribuindo](https://vstorm-co.github.io/agenticos/help/)
 
-The [operating-system analogy](https://vstorm-co.github.io/agenticos/about/) explains the architecture. The optional [desktop app](https://vstorm-co.github.io/agenticos/desktop/) adds Quick Ask, approved local files and computer access, and local Claude Code or Codex. The [mobile guide](https://vstorm-co.github.io/agenticos/mobile/) covers the home-screen console, the iPhone app and Android development builds.
+A [analogia com sistema operacional](https://vstorm-co.github.io/agenticos/about/) explica a arquitetura. O [aplicativo desktop](https://vstorm-co.github.io/agenticos/desktop/) opcional adiciona Quick Ask, arquivos locais aprovados e acesso ao computador, e Claude Code ou Codex locais. O [guia móvel](https://vstorm-co.github.io/agenticos/mobile/) cobre o console na tela de início, o aplicativo iPhone e as compilações de desenvolvimento Android.
 
-## ❓ Frequently asked questions
+## ❓ Perguntas frequentes
 
 <details>
-<summary><b>Is AgenticOS free for commercial use?</b></summary>
+<summary><b>O AgenticOS é gratuito para uso comercial?</b></summary>
 
-Yes. AgenticOS is licensed under Apache-2.0, which allows commercial use, modification and private deployment. You pay for the infrastructure you run it on and for the model providers and external services you choose. The AgenticOS name and logo are not covered by the licence.
+Sim. O AgenticOS é licenciado sob a Apache-2.0, que permite uso comercial, modificação e implantação privada. Você paga pela infraestrutura em que o executa e pelos provedores de modelos e serviços externos que escolher. O nome e o logotipo do AgenticOS não são cobertos pela licença.
 
 </details>
 
 <details>
-<summary><b>Can AgenticOS run with local models only?</b></summary>
+<summary><b>O AgenticOS pode rodar apenas com modelos locais?</b></summary>
 
-Yes. Configure Ollama, LiteLLM or an OpenAI-compatible server such as vLLM or LM Studio as the model provider, use local embedding models through Ollama, and parse documents with PyMuPDF or LiteParse. Self-hosting the console alone does not make every model, parser or tool local: check each destination you configure. [Models](https://vstorm-co.github.io/agenticos/models/) · [Data flows](https://vstorm-co.github.io/agenticos/security/)
-
-</details>
-
-<details>
-<summary><b>Which sign-in methods and roles does it support?</b></summary>
-
-Email and password with magic links, Google, generic OIDC single sign-on (Entra ID, Okta, Keycloak, Auth0, Authentik, Google Workspace), LDAP and Kerberos. Six built-in roles (Owner, Admin, Builder, Operator, Member, Viewer) combine with department groups and per-resource sharing. Multi-factor authentication comes from your identity provider; there is no native MFA, SAML or SCIM yet. [Permissions](https://vstorm-co.github.io/agenticos/permissions/)
+Sim. Configure Ollama, LiteLLM ou um servidor compatível com OpenAI, como vLLM ou LM Studio, como provedor de modelos, use modelos locais de embedding pelo Ollama e analise documentos com PyMuPDF ou LiteParse. Auto-hospedar apenas o console não torna cada modelo, analisador ou ferramenta local: verifique cada destino que você configurar. [Modelos](https://vstorm-co.github.io/agenticos/models/) · [Fluxos de dados](https://vstorm-co.github.io/agenticos/security/)
 
 </details>
 
 <details>
-<summary><b>How does AgenticOS keep agents under control?</b></summary>
+<summary><b>Quais métodos de entrada e papéis ele suporta?</b></summary>
 
-Monthly budgets per agent and per organisation are checked before each model request. Sensitive tools wait for a person's approval. Optional guardrails redact secrets and personal data, and every run is recorded with its agent version, tools, tokens and cost. [Governance](https://vstorm-co.github.io/agenticos/governance/)
-
-</details>
-
-<details>
-<summary><b>How is it different from ChatGPT Enterprise, Copilot Studio or n8n?</b></summary>
-
-AgenticOS runs on your infrastructure with any of 28 model providers and has no seat or credit fee when you host it. It builds agents for the organisation, published to chat, websites and APIs, rather than assistant seats for individual employees. Compared with n8n it starts from the agent rather than a workflow canvas, and many teams use both. The guides also cover the self-hosted builder [Dify](https://vstorm-co.github.io/agenticos/about/dify/) and coding agents such as Claude Code. [Comparisons](https://vstorm-co.github.io/agenticos/about/comparison/)
+E-mail e senha com links mágicos, Google, login único OIDC genérico (Entra ID, Okta, Keycloak, Auth0, Authentik, Google Workspace), LDAP e Kerberos. Seis papéis integrados (Owner, Admin, Builder, Operator, Member, Viewer) se combinam com grupos de departamentos e compartilhamento por recurso. A autenticação multifator vem do seu provedor de identidade; ainda não há MFA nativo, SAML ou SCIM. [Permissões](https://vstorm-co.github.io/agenticos/permissions/)
 
 </details>
 
 <details>
-<summary><b>What does it take to run?</b></summary>
+<summary><b>Como o AgenticOS mantém os agentes sob controle?</b></summary>
 
-Docker Compose on one host. A machine with 4 vCPU and 8 GB of RAM runs it, and two API workers suit a team of ten. Someone needs to own updates, backups (including the vault key), access and the external services you connect. [Deploy](https://vstorm-co.github.io/agenticos/deploy/) · [Rollout](https://vstorm-co.github.io/agenticos/rollout/)
+Orçamentos mensais por agente e por organização são verificados antes de cada solicitação ao modelo. Ferramentas sensíveis aguardam a aprovação de uma pessoa. Barreiras de proteção opcionais mascaram segredos e dados pessoais, e cada execução é registrada com sua versão do agente, ferramentas, tokens e custo. [Governança](https://vstorm-co.github.io/agenticos/governance/)
 
 </details>
 
-## 💬 Community
+<details>
+<summary><b>Como ele difere do ChatGPT Enterprise, do Copilot Studio ou do n8n?</b></summary>
 
-- **Questions and ideas:** [GitHub Discussions](https://github.com/vstorm-co/agenticos/discussions).
-- **Bugs and requests:** [issues](https://github.com/vstorm-co/agenticos/issues); planned work is grouped into [milestones](https://github.com/vstorm-co/agenticos/milestones).
-- **Contributing:** read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately as [SECURITY.md](SECURITY.md) describes.
-- **Releases:** read the [release notes](https://vstorm-co.github.io/agenticos/release-notes/), or choose **Watch → Custom → Releases** on GitHub to be notified.
+O AgenticOS roda na sua infraestrutura com qualquer um dos 28 provedores de modelos e não tem taxa por licença ou crédito quando você o hospeda. Ele constrói agentes para a organização, publicados no chat, em sites e APIs, em vez de licenças de assistente para funcionários individuais. Comparado ao n8n, ele parte do agente, e não de uma tela de fluxo de trabalho, e muitas equipes usam os dois. Os guias também cobrem o construtor auto-hospedado [Dify](https://vstorm-co.github.io/agenticos/about/dify/) e agentes de programação como o Claude Code. [Comparações](https://vstorm-co.github.io/agenticos/about/comparison/)
 
-## 📄 License
+</details>
 
-[Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and bundled components.
+<details>
+<summary><b>O que é preciso para executá-lo?</b></summary>
 
-## 🤝 Need help putting agents into production?
+Docker Compose em um host. Uma máquina com 4 vCPU e 8 GB de RAM o executa, e dois workers de API servem para uma equipe de dez. Alguém precisa ser responsável por atualizações, backups (incluindo a chave do cofre), acesso e os serviços externos que você conectar. [Implante](https://vstorm-co.github.io/agenticos/deploy/) · [Implantação](https://vstorm-co.github.io/agenticos/rollout/)
 
-Vstorm deploys AgenticOS in client infrastructure, writes the documentation, defines the processes and builds custom capabilities. Maintenance and support are agreed per engagement.
+</details>
 
-Built with care by [**Vstorm**](https://vstorm.co) · [Vstorm on GitHub](https://github.com/vstorm-co)
+## 💬 Comunidade
 
-## 👥 Contributors
+- **Perguntas e ideias:** [GitHub Discussions](https://github.com/vstorm-co/agenticos/discussions).
+- **Bugs e solicitações:** [issues](https://github.com/vstorm-co/agenticos/issues); o trabalho planejado é agrupado em [milestones](https://github.com/vstorm-co/agenticos/milestones).
+- **Contribuindo:** leia o [guia de contribuição](CONTRIBUTING.md) e o [código de conduta](CODE_OF_CONDUCT.md). Relate vulnerabilidades de forma privada, como descreve o [SECURITY.md](SECURITY.md).
+- **Versões:** leia as [notas de versão](https://vstorm-co.github.io/agenticos/release-notes/), ou escolha **Watch → Custom → Releases** no GitHub para ser avisado.
 
-Everyone who has helped build AgenticOS:
+## 📄 Licença
 
-<a href="https://github.com/vstorm-co/agenticos/graphs/contributors"><img src="https://contrib.rocks/image?repo=vstorm-co/agenticos" alt="Avatars of everyone who has contributed to AgenticOS"></a>
+[Apache License 2.0](LICENSE). Veja [NOTICE](NOTICE) e [avisos de terceiros](THIRD_PARTY_NOTICES.md) para atribuição e componentes incluídos.
 
-## Star History
+## 🤝 Precisa de ajuda para colocar agentes em produção?
+
+A Vstorm implanta o AgenticOS na infraestrutura de clientes, escreve a documentação, define os processos e constrói capacidades personalizadas. Manutenção e suporte são combinados por contrato.
+
+Construído com cuidado pela [**Vstorm**](https://vstorm.co) · [Vstorm no GitHub](https://github.com/vstorm-co)
+
+## 👥 Contribuidores
+
+Todos que ajudaram a construir o AgenticOS:
+
+<a href="https://github.com/vstorm-co/agenticos/graphs/contributors"><img src="https://contrib.rocks/image?repo=vstorm-co/agenticos" alt="Avatares de todos que contribuíram para o AgenticOS"></a>
+
+## Histórico de estrelas
 
 <a href="https://www.star-history.com/?repos=vstorm-co%2Fagenticos&type=date&legend=bottom-right">
  <picture>
    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&theme=dark&legend=bottom-right" />
    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&legend=bottom-right" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&legend=bottom-right" />
+   <img alt="Gráfico do histórico de estrelas" src="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&legend=bottom-right" />
  </picture>
 </a>
