@@ -1,0 +1,20 @@
+{# Fork NÃO OFICIAL RoneyAtCase/agenticos (CASE Tecnologia).
+   - Banner "tradução não oficial" em todas as páginas (bloco announce).
+   - Meta noindex/nofollow em todas as páginas (bloco extrahead), para não
+     competir com o site oficial nos buscadores enquanto for proposta.
+   Ao abrir a issue de proposta no upstream, acrescentar o link dela no
+   banner abaixo. Ao virar oficial (ou se decidirem indexar), remover o
+   bloco extrahead e o robots.txt gerado em scripts/pt/hook_pt.py. #}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block announce %}
+  <strong>Tradução pt-BR não oficial</strong>, mantida pela CASE Tecnologia.
+  O projeto oficial é da Vstorm:
+  <a href="https://vstorm-co.github.io/agenticos/">documentação oficial</a> ·
+  <a href="https://github.com/vstorm-co/agenticos">código-fonte oficial</a>.
+  Em caso de divergência, vale o original em inglês.
+{% endblock %}

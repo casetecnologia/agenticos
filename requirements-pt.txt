@@ -1,0 +1,7 @@
+# Dependências do build só-pt (mkdocs.pt.yml) — mesmas versões do build
+# local validado em 29/12/2026. Só o workflow pages-pt.yml usa este arquivo;
+# não interfere nas dependências do projeto upstream.
+mkdocs==1.6.1
+mkdocs-material==9.8.3
+mkdocs-glightbox==0.5.3
+pymdown-extensions==14.1

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haven - um pequeno hotel acima do vale</title>
+<style>
+  :root { --ink: #1f2a26; --ground: #f6f3ec; --accent: #2f5d50; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 Georgia, "Times New Roman", serif; color: var(--ink); background: var(--ground); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 48px; }
+  .mark { font-size: 26px; letter-spacing: -0.02em; }
+  nav a { margin-left: 28px; color: var(--ink); text-decoration: none; font-family: system-ui, sans-serif; font-size: 15px; }
+  .book { background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 999px; }
+  .hero { position: relative; margin: 0 48px; height: 470px; border-radius: 6px; overflow: hidden;
+          background: url("hero.webp") center/cover; }
+  .hero div { position: absolute; left: 48px; bottom: 44px; color: #fff; max-width: 560px; }
+  .hero h1 { font-size: 64px; line-height: 1; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 400; }
+  .hero p { margin: 0; font-size: 20px; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: rgba(15, 25, 22, 0.35); }
+  main { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; padding: 48px; }
+  h2 { font-weight: 400; font-size: 28px; margin: 0 0 10px; letter-spacing: -0.01em; }
+  dl { margin: 0; font-family: system-ui, sans-serif; font-size: 15px; }
+  dt { font-weight: 600; margin-top: 10px; }
+  dd { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <span class="mark">Haven</span>
+  <nav><a href="#rooms">Quartos</a><a href="#breakfast">Café da manhã</a><a href="#spa">Spa</a><a class="book" href="#book">Reserve um quarto</a></nav>
+</header>
+<section class="hero"><div><h1>Doze quartos acima do vale</h1><p>Café da manhã do mercado do outro lado da rua, o spa até as dez e as colinas de todas as janelas.</p></div></section>
+<main>
+  <section id="rooms"><h2>Quartos</h2><p>Os quartos do vale ficam de frente para o prado e o sol da manhã. Os quartos do jardim são mais silenciosos e têm terraço. Todos os doze têm banheira.</p></section>
+  <section id="breakfast"><h2>Café da manhã</h2><dl><dt>Dias de semana</dt><dd>7:00 - 10:30</dd><dt>Fins de semana</dt><dd>8:00 - 11:00</dd></dl></section>
+  <section id="spa"><h2>Spa</h2><dl><dt>Sauna e piscina</dt><dd>Todos os dias, 7:00 - 22:00</dd><dt>Tratamentos</dt><dd>Reserve na recepção</dd></dl></section>
+</main>
+__WIDGET__
+</body>
+</html>
