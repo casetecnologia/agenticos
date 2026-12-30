@@ -1,4 +1,4 @@
-> **Tradução pt-BR não oficial**, mantida pela CASE Tecnologia. Projeto oficial: [vstorm-co/agenticos](https://github.com/vstorm-co/agenticos). Documentação traduzida: https://roneyatcase.github.io/agenticos/
+> **Tradução pt-BR não oficial**, mantida pela CASE Tecnologia. Projeto oficial: [vstorm-co/agenticos](https://github.com/vstorm-co/agenticos). Documentação traduzida: https://casetecnologia.github.io/agenticos/
 
 <div align="center">
 
