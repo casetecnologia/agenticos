@@ -261,7 +261,7 @@ conjunto de revisão, a verificação registra a entrada de política a escrever
 a decisão ao lado da atualização que precisou dela.
 
 **Uma licença muda.** Um componente revisado sob uma licença resolve para outra
-depois de uma atualização; a verificação diz `reviewed as X but resolves to Y — review it
+depois de uma atualização; a verificação diz `reviewed as X but resolves to Y - review it
 again`. A decisão antiga não sobrevive por conta própria.
 
 **Um achado fecha.** A entrada de política passa de `open` para `accepted` com um

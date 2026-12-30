@@ -7523,7 +7523,7 @@
       },
       "personal-chat-costs": {
         "title": "Custos do chat",
-        "body": "Oculte custos nos seus chats. As restrições da organização ou do deployment continuam a aplicar-se."
+        "body": "Oculte custos nos seus chats. Sua escolha não se sobrepõe às restrições da organização ou do deployment."
       },
       "deployment-console-navigation": {
         "title": "Disponibilidade do console",
@@ -7547,7 +7547,7 @@
       },
       "personal-console-notices": {
         "title": "Sugestões do produto",
-        "body": "Mantenha sugestões úteis. As restrições da organização e do deployment continuam a aplicar-se."
+        "body": "Mantenha sugestões úteis. As restrições da organização e do deployment continuam valendo."
       },
       "personal-console-catalogs": {
         "title": "Catálogos",
@@ -17405,7 +17405,7 @@
       },
       "trigger_tokens": {
         "title": "Compactar acima deste número de tokens",
-        "description": "Um número fixo de tokens acima do qual o histórico é compactado, seja qual for a janela do modelo. Aplica-se o menor entre este valor e a fração da janela, por isso um modelo com janela menor continua a compactar antes de encher. É também a base do medidor de contexto do chat. Vazio compacta só pela fração da janela"
+        "description": "Um número fixo de tokens acima do qual o histórico é compactado, seja qual for a janela do modelo. Aplica-se o menor entre este valor e a fração da janela, por isso um modelo com janela menor ainda compacta antes de encher. É também a base do medidor de contexto do chat. Vazio compacta só pela fração da janela"
       }
     },
     "context": {
@@ -32386,7 +32386,7 @@
       "saveBeforeRole": "Salve ou descarte as alterações antes de escolher outra função.",
       "noticesTitle": "Sugestões do produto",
       "noticesHint": "Escolha sugestões opcionais para esta organização. Os avisos de disponibilidade e segurança não são afetados.",
-      "personalNoticesHint": "Mantenha sugestões úteis. As restrições da organização e do deployment continuam a aplicar-se.",
+      "personalNoticesHint": "Mantenha sugestões úteis. As restrições da organização e do deployment continuam valendo.",
       "desktop_install_prompt": "Convite para a aplicação de desktop",
       "desktop_install_promptHint": "Sugira a instalação da aplicação de desktop. As instalações existentes e as dispensas locais permanecem inalteradas.",
       "product_notices": "Novidades do produto",

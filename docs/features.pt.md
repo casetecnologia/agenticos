@@ -164,7 +164,7 @@ Publique uma vez. O mesmo executor responde em todas estas:
 - **Uma página hospedada** para a qual você pode enviar um link a alguém
 - **Um widget incorporável** para seu próprio site
 - **A API HTTP**, e um WebSocket bruto para streaming
-- **Slack**, **Telegram**, **Mattermost**, **Discord** e **Matrix**, onde uma `@menção` é executada como a
+- **Slack**, **Telegram**, **Mattermost**, **Discord** e **Matrix**, onde uma `@mention` é executada como a
   pessoa que a enviou — não como o bot
 - **WhatsApp**, em conversas diretas, respondido em texto, com um membro vinculado por um código
   enviado a partir do chat
