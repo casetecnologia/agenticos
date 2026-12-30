@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'RoneyAtCase/agenticos'
+    if: github.repository == 'casetecnologia/agenticos'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +47,7 @@ jobs:
           path: _pt_site
 
   deploy:
-    if: github.repository == 'RoneyAtCase/agenticos'
+    if: github.repository == 'casetecnologia/agenticos'
     needs: build
     runs-on: ubuntu-latest
     permissions:
