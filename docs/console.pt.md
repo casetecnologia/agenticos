@@ -795,11 +795,11 @@ seus, não da organização.
 pode usar, nesta ordem: seus servidores MCP, os agentes para os quais ele passa trabalho (com a
 capacidade (capability) de delegação ativada), suas capacidades — **Sandbox**, **Web research** -
 suas skills, depois suas bases de conhecimento e arquivos de contexto. A escolha permanece no seu
-texto como `@Nome`, marcada com seu logotipo, e o agente é instruído a usá-la — as ferramentas de um
+texto como `@Name`, marcada com seu logotipo, e o agente é instruído a usá-la — as ferramentas de um
 servidor, as ferramentas de uma capacidade, a busca de uma base de conhecimento, uma skill -
 sem que o conteúdo da coisa seja colado. Nomear um agente para o qual ele delega
 passa o trabalho a ele e não muda quem responde; um agente em **Trazer para
-este chat** muda — veja [Vários agentes em um chat](#several-agents). Exclua o `@Nome` e a escolha desaparece. Um link que você
+este chat** muda — veja [Vários agentes em um chat](#several-agents). Exclua o `@Name` e a escolha desaparece. Um link que você
 cola mostra o ícone do site acima da caixa e na mensagem enviada. Uma menção nunca
 amplia aquilo a que o agente pode ter acesso: o servidor verifica cada uma novamente como você, em relação ao
 que o agente já tem. No painel de teste do Builder, o menu lê o rascunho
