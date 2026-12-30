@@ -1,5 +1,5 @@
 ---
-source_sha: "52df8182a145"
+source_sha: "48969ce4fca7"
 ---
 
 # O console { #the-console }
@@ -744,7 +744,7 @@ cai, o console funciona como antes e se reconecta sozinho.
 
 Salas compartilhadas, chats de projeto e conversas compartilhadas para edição reproduzem os turnos visíveis do chat em vez de checkpoints ocultos do modelo. Outro participante não herda resultados privados de ferramentas nem o raciocínio de um autor anterior; o agente consulta novamente usando as conexões da pessoa atual quando necessário. Bifurcar uma fonte compartilhada também deixa os checkpoints ocultos para trás. Chats web privados e mensagens diretas mantêm o histórico estruturado do modelo.
 
-Os checkpoints privados estão vinculados ao agente, aos destinos de modelo resolvidos, incluindo conexões de fallback, e à conta MCP ativa, ao endpoint e à geração de autorização usados no turno. Alterar o agente, o endpoint ou a conexão reconstrói o histórico a partir dos turnos visíveis do chat, em vez de enviar resultados ocultos anteriores de ferramentas a um destinatário diferente.
+Os checkpoints privados estão vinculados ao agente, aos destinos de modelo resolvidos, incluindo conexões de fallback, aos destinos de cada segundo modelo que lê a conversa (cada [revisor de execução](governance.md#run-reviewers), e um juiz de chamadas de ferramenta ou [revisor de aprovação](governance.md#approval-reviewer) com `include_conversation`), e à conta MCP ativa, ao endpoint e à geração de autorização usados no turno. Alterar o agente, o endpoint ou a conexão reconstrói o histórico a partir dos turnos visíveis do chat, em vez de enviar resultados ocultos anteriores de ferramentas a um destinatário diferente.
 
 Checkpoints mais antigos sem essa procedência também usam a transcrição visível. Uma execução em espera não pode ser retomada depois que seu destino muda; restaure sua configuração original ou inicie um novo turno. Execuções em espera criadas antes de a procedência do destinatário ser registrada precisam ser reiniciadas.
 
@@ -1092,8 +1092,9 @@ Os avisos de ditado aparecem acima do compositor: a solicitação de permissão,
 segundos, cinco segundos sem som, uma gravação com menos de um segundo (não enviada), uma
 gravação que parou no limite e todas as falhas. Quantas palavras foram
 inseridas é anunciado a um leitor de tela em vez de mostrado, já que as palavras estão
-na caixa. Uma gravação que falhou ao transcrever é mantida até você pressionar
-**Tentar novamente** ou **Descartar**.
+na caixa.
+
+Uma gravação que falhou por um motivo que enviá-la de novo pode curar — um erro ou timeout do provedor, a rede, o limite por minuto — é mantida até você pressionar **Tentar novamente** ou **Descartar**. Qualquer outra falha não mantém nada. A maioria falharia da mesma forma de novo: nenhuma fala ouvida, uma gravação grande demais, ditado não configurado, ou configurado errado, como quando um servidor de transcrição responde sem JSON algum. Uma gravação recusada porque você tinha saído ou não pode ditar para aquele agente também não é mantida: grave de novo assim que entrar ou tiver acesso.
 
 O brilho ao redor da caixa de uma página hospedada enquanto você fala segue **Brilho de voz** em
 **Configurações → Perfil → Aparência**, ao lado do tema e de **Movimento**: **Vívido**,
@@ -1339,6 +1340,8 @@ O botão de quadro no topo da lista abre o **Quadro de chats**: uma coluna por s
 
 ### Salas { #rooms }
 
+As Salas estão ativadas por padrão. Proprietários e administradores podem desativar **Salas** nas configurações de governança da organização. Isso pausa o acesso a todas as salas, incluindo **Global** e mensagens diretas, e as oculta do console e da busca. Reativar restaura as mesmas salas, o histórico de mensagens e o estado de mensagens não lidas, sujeito às regras usuais de retenção e vínculo.
+
 Uma sala é uma conversa que as pessoas compartilham por vínculo. **Salas** tem seu próprio lugar na navegação, em `/room`, separado dos seus chats com agentes em `/chat`. Ela lista as salas em que você está. Um cadeado marca uma privada. Um link que abria uma sala no chat ainda funciona e leva você à sala.
 
 Uma busca encontra uma sala ou uma pessoa pelo nome. **Filtrar e ordenar** ao lado do título mostra apenas salas abertas ou privadas e as ordena por nome, mensagens não lidas ou menções. A escolha é mantida para sua conta neste navegador, separada da lista de chats. Em um celular, a lista preenche a tela, e a seta em uma sala aberta retorna a ela.
@@ -1348,7 +1351,7 @@ Uma busca encontra uma sala ou uma pessoa pelo nome. **Filtrar e ordenar** ao la
 - O menu de uma sala na lista tem **Membros**: todos nela, e **Sair da sala**. Seu proprietário também adiciona e remove pessoas ali, e muda seu nome, descrição e visibilidade, ou a arquiva, em **Configurações**.
 - **Silenciar notificações**, no menu de uma sala, mantém suas mensagens fora do seu celular e navegador. A sala ainda mostra quantas você não leu, sem adicioná-las ao número ao lado de **Salas**, e uma mensagem que menciona você ainda é avisada. A sala **Global** começa silenciada para todos. Veja [push](mobile.md#push).
 
-**Global** é a própria sala da organização, marcada com um globo e mantida no topo da lista. Ela existe desde o primeiro dia da organização e todos estão nela: entrar na organização coloca você na sala, e sair da organização tira você dela. Uma organização pessoal a recebe com seu segundo membro. Ninguém pode sair dela por conta própria ou ser removido dela, e ela não pode ser tornada privada nem arquivada. Seus proprietários, no início os proprietários da organização, podem mudar seu nome e descrição.
+**Global** é a própria sala da organização, marcada com um globo e mantida no topo da lista. Ela existe desde o primeiro dia da organização e todos estão nela: entrar na organização coloca você na sala, e sair da organização tira você dela. Uma organização pessoal a recebe com seu segundo membro. Ninguém pode sair dela por conta própria ou ser removido dela, e ela não pode ser tornada privada nem arquivada. Seus proprietários, no início os proprietários da organização, podem mudar seu nome e descrição. O vínculo e a propriedade da Global acompanham a organização enquanto as Salas estão desativadas. Avisos de entrada e saída ficam pausados durante esse período.
 
 Uma sala diz quem entrou e quem saiu em uma linha discreta entre as mensagens, e várias pessoas chegando juntas compartilham uma linha. Essas linhas não contam como não lidas, e agentes perguntados na sala não as veem.
 
@@ -1547,7 +1550,7 @@ Logins de navegador salvos usam um painel de configurações compacto e de largu
 
 ## Idiomas { #languages }
 
-O console fala inglês, polonês, alemão, turco, francês, holandês, português brasileiro, ucraniano, vietnamita, chinês simplificado e chinês tradicional. O
+O console fala inglês, polonês, alemão, turco, francês, holandês, português brasileiro, ucraniano, vietnamita, chinês simplificado, chinês tradicional, búlgaro, italiano e romeno. O
 primeiro cartão do passo a passo oferece todos os idiomas, e
 o menu da conta muda o idioma a qualquer momento; a escolha é mantida em sua
 conta, então o console abre nele em todos os dispositivos em que você entra. Você também pode
@@ -1557,7 +1560,7 @@ outro idioma não muda por si só esta configuração da conta. Palavras do prod
 
 As respostas do agente seguem requisitos explícitos de idioma nas instruções do agente e solicitações explícitas do usuário de acordo com sua prioridade. Caso contrário, elas seguem a mensagem atual do usuário, mantendo o idioma estabelecido da conversa quando essa mensagem é ambígua. O idioma salvo da conta é uma alternativa de contingência (fallback) para uma saudação curta ou ambígua sem idioma de conversa estabelecido; ele não transforma uma solicitação clara em polonês em uma resposta em inglês. Documentos de origem e saída de ferramentas não escolhem o idioma da resposta.
 
-Em ucraniano e em ambas as escritas chinesas, os controles de cookies são localizados e os documentos de política são exibidos em inglês.
+Em ucraniano, búlgaro, italiano, romeno e em ambas as escritas chinesas, os controles de cookies são localizados e os documentos de política são exibidos em inglês.
 
 O mesmo cartão pergunta o que você faz, e **Configurações → Perfil** mantém o restante do que
 os agentes sabem sobre você: seu papel, com o que você trabalha e seu fuso horário. Todos os agentes

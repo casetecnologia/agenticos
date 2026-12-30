@@ -1,5 +1,5 @@
 ---
-source_sha: "755aee4272b7"
+source_sha: "7f549b47ade7"
 ---
 
 # Funcionalidades { #features }
@@ -171,6 +171,7 @@ Publique uma vez. O mesmo executor responde em todas estas:
 - **Feishu** e **Lark**, por WebSocket ou webhooks criptografados, em conversas diretas
   e em tópicos de grupo, respondidos com cartões que aprovações e perguntas usam como
   botões
+- **Zalo**, em conversas diretas, com aprovações e perguntas respondidas por número
 
 A transcrição de fala em texto também usa o provedor da própria organização
 nestas superfícies: ditado no chat web, em uma página hospedada e no widget, e notas de voz

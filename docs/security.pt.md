@@ -1,5 +1,5 @@
 ---
-source_sha: "32b36ac52e27"
+source_sha: "f16b6643ffb9"
 ---
 
 # Segurança { #security }
@@ -58,7 +58,7 @@ fronteira sobre a qual a revisão de um cliente vai perguntar.
 | Para | O quê | Quando |
 |---|---|---|
 | O provedor de modelo configurado | O prompt, a saída do modelo, argumentos e resultados de ferramentas | Cada execução — a menos que o modelo execute na própria infraestrutura do operador, caso em que nada sai |
-| O canal configurado (Slack, Teams, Telegram, Mattermost, Discord, WhatsApp, Feishu / Lark) | As respostas geradas do agente — texto, imagens e anexos; as do WhatsApp vão para `graph.facebook.com`, as de um bot Feishu ou Lark para `open.feishu.cn` ou `open.larksuite.com` conforme a sua edição, e o AgenticOS armazena apenas o id com escopo comercial de um remetente, o nome de perfil e o número mascarado, nunca um id de mensagem ou número de telefone em um log | Sempre que um agente é exposto por esse canal; cada `send_message` posta para o provedor (`app/services/channels/`) |
+| O canal configurado (Slack, Teams, Telegram, Mattermost, Discord, WhatsApp, Feishu / Lark, Zalo) | As respostas geradas do agente — texto, imagens e anexos; as do WhatsApp vão para `graph.facebook.com`, as de um bot Feishu ou Lark para `open.feishu.cn` ou `open.larksuite.com` conforme a sua edição, as de um bot Zalo para `bot-api.zaloplatforms.com`, e o AgenticOS armazena apenas o id com escopo comercial de um remetente, o nome de perfil e o número mascarado, nunca um id de mensagem ou número de telefone em um log | Sempre que um agente é exposto por esse canal; cada `send_message` posta para o provedor (`app/services/channels/`) |
 | Logfire | Traces, que carregam prompts e saídas a menos que o agente diga o contrário | Dois caminhos independentes. Um token de observabilidade por agente traça esse agente, e o seu modo `content` decide quanto o span carrega — `none` o reduz a timing, tokens, custo e nomes de ferramentas (#1413). Um `LOGFIRE_TOKEN` de toda a implantação instrumenta **cada** execução, na API e no worker igualmente (`app/core/logfire_setup.py`), então com ele definido, o conteúdo de qualquer agente que não pediu `none` sai; um agente que pediu fica pinado à instrumentação sem conteúdo também nesse tracer (`suppress_content`), então o modo se mantém nos dois caminhos, e um especialista desse agente o herda, escrito inline ou inventado no meio da execução. Uma lacuna que ele não cobre: um attach que falha, que é logado e deixado. Nenhum caminho está ligado por padrão. Deliberadamente não há meio-termo filtrado — uma exportação parcialmente limpa é uma garantia que ninguém pode auditar ([#1616](https://github.com/vstorm-co/agenticos/issues/1616)) |
 | Servidores MCP | Chamadas de ferramenta e os seus argumentos | Apenas para as ferramentas às quais um agente está vinculado |
 | Um fornecedor de busca na web (Tavily, DuckDuckGo) | A consulta de busca | Apenas quando a capacidade de busca é concedida |

@@ -1,5 +1,5 @@
 ---
-source_sha: "1327fe03870b"
+source_sha: "f84c7a02189c"
 ---
 
 # A especificação (spec) do agente { #the-agent-spec }
@@ -25,7 +25,7 @@ console"). Veja [o que o nome da implantação alcança](../deployment.md#identi
 define sua própria variável `platform_name` mantém seu valor: o nome se tornou uma variável de sistema
 depois que agentes podiam defini-lo.
 
-`{{language}}` é o idioma salvo na conta da pessoa da execução, escrito como um nome de idioma (English, Polish, German, Turkish, French, Dutch, Brazilian Portuguese ou Ukrainian). Ele é English por padrão quando a execução não tem pessoa ou preferência suportada; execuções não supervisionadas não tomam emprestado o idioma do publicador.
+`{{language}}` é o idioma salvo na conta da pessoa da execução, escrito como um nome de idioma (English, Polish, German, Turkish, French, Dutch, Brazilian Portuguese, Ukrainian ou Bulgarian). Ele é English por padrão quando a execução não tem pessoa ou preferência suportada; execuções não supervisionadas não tomam emprestado o idioma do publicador.
 
 O briefing da pessoa usa esse valor só como alternativa de contingência (fallback): requisitos explícitos de idioma do agente e solicitações do usuário mantêm sua prioridade de instrução; de outra forma, respostas seguem a mensagem atual do usuário, então o idioma estabelecido da conversa quando a mensagem é ambígua, e apenas então a preferência de conta. Fontes citadas e saída de ferramenta não definem o idioma de resposta. Instruções publicadas permanecem imutáveis: revise e republique uma cópia mais antiga do AgenticOS que explicitamente manda o idioma da conta se você quiser esse padrão conversa-primeiro; mantenha instruções deliberadas de idioma fixo do agente inalteradas.
 

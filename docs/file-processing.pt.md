@@ -1,5 +1,5 @@
 ---
-source_sha: "396d35797f23"
+source_sha: "0433734b0bb3"
 ---
 
 # Processamento de arquivos { #file-processing }
@@ -1262,7 +1262,8 @@ Limitações:
   ainda passa.
 - Um Teste amostra **3 trechos**. Um endpoint que corresponde a esses e difere em outro lugar não é
   detectado.
-- Provedores de chat, fala e imagem ainda não usam conexões de serviço.
+- Provedores de chat e imagem ainda não usam conexões de serviço; fala para texto usa, por meio de
+  [um servidor do seu próprio tipo](ml-services.md#a-self-hosted-server).
 - A ferramenta MCP da plataforma `create_knowledge_base` não pode criar uma base de conhecimento personalizada: ela
   não tem token de sonda. Use o console.
 
@@ -1962,12 +1963,11 @@ pasta do Drive era pesquisável e invisível: ausente da aba Documentos da base 
 inacessível por exclusão, e uma falha era um
 número no log de sincronização sem motivo por arquivo em lugar nenhum.
 
-Ingestões com falha podem ser repetidas via `POST /rag/documents/{id}/retry`. Ele
-relê `storage_path` — a cópia que o upload manteve exatamente para isso — e
-despacha a análise novamente, substituindo o que quer que a tentativa com falha indexou. Um
-documento que não falhou, ou que não tem arquivo armazenado — um que antecede
-uploads manterem os seus, ou um que uma sincronização ingeriu — é recusado com um 400 em vez de
-movido para `processing`
+Use `POST /rag/documents/{id}/retry` para tentar novamente a indexação que falhou ou travou.
+O endpoint lê o original salvo em `storage_path` e enfileira uma nova tentativa.
+Um documento em processamento é elegível após cinco minutos sem uma atualização de progresso
+da sua tentativa atual, mas não enquanto essa tentativa ainda aguarda na fila.
+Um documento sem um original salvo retorna HTTP 400
 ([#441](https://github.com/vstorm-co/agenticos/issues/441)).
 
 As próprias configurações de uma coleção estão sob **Editar** no cabeçalho de sua página: o nome,
@@ -1979,9 +1979,11 @@ e deixa a coleção como está. Um administrador da implantação que cria uma c
 também vê **Todas as organizações (toda a implantação)**: uma coleção de escopo do aplicativo,
 que pode nomear apenas conexões de toda a implantação e provedores sem chave.
 
-No console, um documento com falha tem um ícone de nova tentativa ao lado de **Falhou** para quem quer que
-possa editar a coleção. Uma nova tentativa analisa com as configurações da coleção como
-estão quando você clica nela, e as registra no documento. De modo que uma digitalização que falhou
+No console, um documento em processamento mostra sua etapa atual, contagens quando
+disponíveis e o horário da sua última atualização de progresso. Editores podem selecionar
+**Tentar novamente** em um documento com falha ou em um marcado como **Pode estar travado**.
+Uma nova tentativa analisa com as configurações atuais da coleção e as registra no documento.
+Uma digitalização que falhou
 com OCR desligado é repetida depois de ligar o OCR, sem enviá-la novamente. Uma nova tentativa
 é recusada quando o parser atual não lê mais o formato do arquivo, e o
 documento mantém suas configurações. Uma nova tentativa substitui apenas o que sua própria tentativa com falha

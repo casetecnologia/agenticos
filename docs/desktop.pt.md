@@ -1,5 +1,5 @@
 ---
-source_sha: "0759c1debf16"
+source_sha: "1bf391713855"
 ---
 
 # O aplicativo desktop { #the-desktop-app }
@@ -71,7 +71,7 @@ O assistente de primeira execução começa com uma escolha de idioma e se deve 
 
 Ao conectar o aplicativo desktop, você pode colar o link original do convite em vez de apenas um endereço de servidor. O aplicativo conecta ao servidor daquele link e abre o convite, preservando seu destino durante o login. Ele não aceita o convite automaticamente nem armazena seu token nas configurações nativas. A revisão opcional da conexão aguarda até que o convite seja concluído.
 
-A tela inicial nativa suporta inglês, polonês, alemão, turco, holandês, português brasileiro, ucraniano, vietnamita, chinês simplificado e chinês tradicional. O console também suporta francês. Sua escolha nativa é levada ao console; o idioma salvo de uma conta existente ainda tem precedência. A configuração local pede um nome de workspace; um nome de organização separado é uma opção avançada. Após a revisão da conexão, **Get started** abre o fluxo comum de primeira tarefa. Um workspace local ainda pode enviar material para um provedor de IA remoto; a instalação local por si só não significa IA offline.
+A tela inicial nativa suporta inglês, polonês, alemão, turco, holandês, português brasileiro, ucraniano, vietnamita, chinês simplificado, chinês tradicional, búlgaro, italiano e romeno. O console também suporta francês. Sua escolha nativa é levada ao console; o idioma salvo de uma conta existente ainda tem precedência. A configuração local pede um nome de workspace; um nome de organização separado é uma opção avançada. Após a revisão da conexão, **Get started** abre o fluxo comum de primeira tarefa. Um workspace local ainda pode enviar material para um provedor de IA remoto; a instalação local por si só não significa IA offline.
 
 Rust do [rustup](https://rustup.rs) e a webview da plataforma — WebKit no macOS, WebView2 no Windows, WebKitGTK no Linux — são os pré-requisitos; a própria [página de pré-requisitos](https://v2.tauri.app/start/prerequisites/) do Tauri tem a lista por plataforma. A CLI do Tauri está fixada em `desktop/package.json`, e `make install` a busca junto com todo o resto.
 

@@ -1,5 +1,5 @@
 ---
-source_sha: "7279347f9a3f"
+source_sha: "24bec7f4366c"
 ---
 
 # Governança { #governance }
@@ -350,6 +350,35 @@ para os mensais, mas não para a hora nova.
     gastou $6 e pausou voltou para `6 + 6 = 12` na sua primeira requisição ao
     modelo e foi recusado com $4 de folga, informando ao proprietário que tinha atingido um teto em que estava a 60%. O teto da organização contava em dobro
     de forma idêntica.
+
+Dentro de uma execução, as chamadas auxiliares ao modelo que uma capacidade faz
+pelo caminho compartilhado da plataforma são conferidas do mesmo modo:
+
+- um juiz de chamadas de ferramenta, perguntando uma vez por chamada;
+- o revisor de aprovação e um revisor de execução;
+- a verificação de conclusão e um lembrete do sistema;
+- um resumo de saída de ferramenta e um resumo de compactação;
+- a expansão de consulta e a inferência de filtro de uma busca de conhecimento.
+
+As concorrentes mantêm o custo estimado delas até terminarem. Perto de um teto,
+elas se revezam, então chamadas de ferramenta irmãs o ultrapassam em no máximo
+uma requisição entre elas, em vez de uma cada.
+
+Uma chamada que espera por folga por mais tempo que o timeout de requisição
+dela é pulada, como em um orçamento esgotado.
+
+Ferramentas de imagem, vídeo e fala, e a sessão de um agente de código em uma
+sandbox, mantêm o custo delas do mesmo modo, mas nunca esperam: elas executam
+por minutos, então, perto de um teto, uma que não cabe ao lado das chamadas em
+andamento é recusada de imediato. Um clipe de vídeo ou de fala mantém o preço
+dele, conhecido antes de ele ser feito; uma imagem e uma sessão de código
+mantêm a maior requisição que a execução já lançou até aqui.
+
+O navegador executa uma navegação por vez e confere cada etapa antes de ela ser
+enviada. Um agente A2A remoto e um agente de código no computador da própria
+pessoa são cobrados nas contas deles, não na da execução: eles lançam uma
+entrada sem preço, que marca o custo da execução como um piso, e não gastam
+nada que um teto conte.
 
 A barreira é uma parada dura para uma execução que _vê_ o gasto, e o custo da
 própria execução só chega na linha dela quando ela termina.
@@ -1546,6 +1575,12 @@ As chamadas de um revisor são conferidas contra o orçamento do agente e da org
 antes de serem feitas e lançadas na execução, precificadas como o modelo do revisor. Uma
 recusada por orçamento é pulada, e um revisor que falha é registrado em log; nenhum dos dois faz
 a execução falhar. Um agente sem um revisor não faz chamadas extras ao modelo.
+
+O modelo de um revisor recebe a conversa, então os destinos dele vinculam o
+[histórico privado](console.md#chat) da execução, como o modelo do agente faz:
+mover o perfil dele para outro endpoint, conexão ou fallback reconstrói o
+próximo turno a partir do chat visível, e uma execução em espera precisa
+começar de novo.
 
 ### Modo de código { #code-mode }
 

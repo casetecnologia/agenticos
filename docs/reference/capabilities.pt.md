@@ -1,5 +1,5 @@
 ---
-source_sha: "c3c14c13e4aa"
+source_sha: "5f275e3e8115"
 ---
 
 # O catálogo de capacidades (capabilities) { #the-capability-catalog }
@@ -163,6 +163,7 @@ através da fronteira da sandbox.
 | `ask_user` | Perguntar ao usuário | utility | `ask_user_question` | — | — | na tela |
 | `drafts` | Rascunhos | utility | `write_draft` | — | — | não disponível |
 | `follow_ups` | Acompanhamentos | utility | `offer_buttons`, `suggest_next_steps`, `propose_setup` | — | — | não disponível |
+| `http_files` | Arquivos HTTP | integrations | `download_project_file`, `download_project_files`, `upload_project_file` | `projects:read`, `projects:write`, `sandbox:execute`, `web:fetch` | HTTP | entregue |
 
 Sete daquelas não têm ferramentas de propósito. `thinking` muda como o modelo roda,
 e não aquilo a que ele pode ter acesso, `clock` adiciona o dia da semana, data e hora às instruções,
@@ -179,7 +180,7 @@ declara uma ferramenta. Uma capacidade genuinamente sem
 ferramentas diz isso com `tools=()`, em vez de omitir o argumento; veja
 [Adicionar uma capacidade](../howto/add-capability.md).
 
-**Esta coluna é o que uma capacidade declara, o que nem sempre é o que um modelo recebe como oferta.** Delegação é o único lugar onde as duas diferem: `create_agent` e `delegate`
+**Esta coluna é o que uma capacidade declara, o que nem sempre é o que um modelo recebe como oferta.** `http_files` oferece apenas o que está configurado: nenhuma pasta de download significa nenhuma ferramenta de download, nenhum endereço de upload, nenhuma ferramenta de upload. Na delegação, `create_agent` e `delegate`
 aparecem apenas sob `allow_dynamic`, e `answer_subagent` não aparece para ninguém de forma alguma —
 ambos explicados sob [Delegação](#delegation) abaixo.
 
@@ -207,6 +208,12 @@ A API do catálogo carrega como cada capacidade participa como seu campo `voice`
 sob *Where this agent is available* (Onde este agente está disponível), e publicar recusa uma spec que
 tenta carregá-la — veja [Consulta de canal de chat](#chat-channel-lookup).
 
+## Arquivos HTTP { #http-files }
+
+Selecione um projeto sandboxd e uma credencial HTTP do cofre restrita à origem do serviço. Defina a pasta de download HTTPS terminando com uma barra e escolha Bearer ou token. Solicite um arquivo ou até 32 por lote. Downloads exigem Content-Length. Até quatro executam simultaneamente, com duas novas tentativas para erros transitórios de rede ou de servidor. Membros do projeto podem ver os arquivos baixados. O encerramento da execução remove entradas temporárias, mesmo em caso de falha ou de uma pausa para aprovação. Use `temporary=false` para uma cópia retida em `uploads/`. Verifique o armazenamento temporário após uma falha do worker.
+
+Para enviar um arquivo de `outputs/`, configure um endpoint HTTPS fixo que aceite o campo multipart `file`. Por padrão, cada upload pede que você aprove o nome do arquivo e o SHA-256. No chat web, o consentimento **Aprovar tudo** de um usuário autorizado pode cobrir uploads naquele chat sem um clique separado para cada arquivo. O servidor transmite em streaming um snapshot temporário em disco após verificar seu SHA-256. Ele nunca tenta novamente um POST automaticamente. Deixe a URL de upload vazia para desativar o envio.
+
 ## O que uma avaliação executa { #what-an-eval-runs }
 
 Uma avaliação (eval) executa o agente de verdade, portanto ela executa uma ferramenta apenas quando a ferramenta lê
@@ -233,6 +240,7 @@ e registra:
 | `google_calendar` | `google_calendar_create_event`, `google_calendar_update_event` |
 | `google_docs` | `google_docs_batch_update`, `google_docs_create` |
 | `google_drive` | `google_drive_copy_file`, `google_drive_upload_file` |
+| `http_files` | `download_project_file`, `download_project_files`, `upload_project_file` |
 | `google_sheets` | `google_sheets_append_rows`, `google_sheets_batch_update`, `google_sheets_create`, `google_sheets_update_cells` |
 | `google_slides` | `google_slides_batch_update`, `google_slides_create` |
 | `image_generation` | `generate_image` |
@@ -1845,9 +1853,11 @@ entra em vigor em seu dia, que é como a duplicação do Gemini em 2027-01-01 é
 
 **Lançado à medida que é falado, um clipe por vez.** Cada trecho de um texto longo é
 lançado à medida que seu áudio chega, então uma falha ou uma execução cancelada no meio
-ainda lança os trechos que voltaram. A verificação de orçamento não reserva nada, então a
-ferramenta executa uma chamada por vez. `instructions` é limitado a 1.000 caracteres,
-vai para o provedor com cada trecho, e não tem preço.
+ainda lança os trechos que voltaram. Um clipe mantém seu preço reservado no orçamento
+até ser lançado, de modo que um solicitado ao lado de outras chamadas com preço é recusado quando,
+juntos, eles passariam de um teto. A ferramenta executa uma chamada por vez, de modo que os clipes
+chegam ao provedor em ordem. `instructions` é limitado a 1.000 caracteres, vai para o
+provedor com cada trecho e não tem preço.
 
 **Ela tem efeitos colaterais**, pelas razões que a geração de imagem tem: ela gasta dinheiro e
 produz uma gravação que uma pessoa pode publicar.
@@ -3070,11 +3080,17 @@ intocada: pessoas ainda veem cada passo.
 um gateway pode recusar uma solicitação pelo que ela carrega — um comando de shell em uma chamada de ferramenta
 anterior é suficiente — com uma página HTML 403. Lida como a resposta do provedor, isso é
 um erro de autenticação, e a conversa falha em cada turno depois dele. A
-capacidade reconhece a página, coloca de lado cada chamada antes do turno atual e
-envia a solicitação de novo; se o filtro ainda recusar, ela coloca de lado as chamadas do turno atual
-também. O que um filtro recusa depois disso para o turno com uma frase
-dizendo que um filtro o recusou, com o Ray ID para quem quer que execute o endpoint. Reenvios
-são limitados por processo (20 em cinco minutos), e conteúdo nunca é disfarçado ou
+capacidade reconhece a página, coloca de lado cada chamada e cada parte de raciocínio
+antes do turno atual e envia a solicitação de novo; se o filtro ainda recusar, ela coloca de lado
+as chamadas e o raciocínio do turno atual também. O raciocínio vai com as chamadas porque o
+raciocínio de um modelo repete o comando que ele está prestes a executar. Por último, ela coloca
+de lado as mensagens e respostas de turnos anteriores, já que uma resposta pode explicitar o
+comando em prosa; a mensagem mais recente permanece, e a transcrição mantém todas elas. Um passo
+que enviaria o mesmo histórico de novo é ignorado. O que um filtro recusa depois disso para o
+turno com uma frase dizendo que um filtro o recusou, com o Ray ID para quem quer que execute o
+endpoint. Uma chamada colocada de lado após uma recusa não é lida novamente, já que seria
+recusada de novo. Reenvios são limitados por execução (6) e por processo (20 em cinco minutos),
+e conteúdo nunca é disfarçado ou
 reescrito para passar por um filtro: a correção para um filtro é uma isenção de quem quer que
 o execute.
 

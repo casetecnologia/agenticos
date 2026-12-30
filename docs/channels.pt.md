@@ -1,5 +1,5 @@
 ---
-source_sha: "55f69db6d369"
+source_sha: "06a177cc88be"
 ---
 
 # Colocar um agente onde as pessoas já estão { #putting-an-agent-where-people-already-are }
@@ -20,6 +20,7 @@ verificações de tenant (organização) — a superfície muda, o agente não.
 | **Telegram** | um token de bot | uma conta Telegram, opcionalmente vinculada |
 | **Mattermost** | um token de bot e a URL do seu servidor | uma conta Mattermost, opcionalmente vinculada |
 | **WhatsApp** | um app Meta, um número comercial e um token de acesso | uma conta WhatsApp, vinculada por um código enviado do chat |
+| **Zalo** | um token de bot | uma conta Zalo, opcionalmente vinculada |
 | **Feishu / Lark** | um app próprio com WebSocket de saída ou um webhook HTTPS público | uma conta Feishu ou Lark, vinculada por um link enviado do chat |
 
 O painel também abre como um [app de desktop](desktop.md): uma janela ao redor do mesmo
@@ -807,8 +808,8 @@ para ditar e recebe 404.
 
 Recusas carregam o mesmo `details.reason` que a
 [rota do compositor](ml-services.md#dictation-in-chat): 400 `empty`,
-`unsupported_type` ou `too_large`, 503 `not_configured`, `provider_error` ou
-`timeout`. Diferente da rota do compositor, uma gravação comprimida cujo comprimento
+`unsupported_type` ou `too_large`, 503 `not_configured`, `not_json`,
+`provider_error` ou `timeout`. Diferente da rota do compositor, uma gravação comprimida cujo comprimento
 não pode ser lido é recusada aqui, como `unsupported_type`
 ([abaixo](#what-it-costs-and-what-bounds-it)).
 Qualquer coisa sobre o próprio embed — desconhecido, pausado, não em `server`,
@@ -846,8 +847,10 @@ segundos de tolerância para a parada de uma vez por segundo do navegador. Por p
 PCM bruto e seu comprimento é seu tamanho — o servidor conta as amostras, então o
 número não pode ser outra coisa senão verdadeiro. Onde a implantação aceita áudio
 comprimido, o comprimento de uma gravação WebM, Ogg ou MP4 é lido de seu próprio cabeçalho — a
-última página Ogg, as datas/horas dos blocos WebM, os cabeçalhos de filme ou fragmento MP4 -
-e uma cujo comprimento não pode ser lido é recusada como `unsupported_type`. Um teto de
+maior posição de grânulo de cada stream Ogg, o checksum de cada página inteira verificado,
+somado quando streams são encadeados um depois do outro, as datas/horas dos blocos WebM, o
+cabeçalho de filme, as tabelas de amostras ou os cabeçalhos de fragmento MP4 — e uma cujo
+comprimento não pode ser lido é recusada como `unsupported_type`. Um teto de
 bytes sozinho não serviria: Opus em uma taxa de bits baixa cabe horas nos bytes de uma
 gravação de cinco minutos.
 
@@ -2559,7 +2562,7 @@ são visíveis em **Admin → Sistema → Tarefas em segundo plano** (`deliver-c
 
 ### Respostas de rotina em um chat privado { #routine-answers-in-a-private-chat }
 
-Uma rotina feita em um chat privado no Telegram, Slack, Mattermost, Teams, Google Chat, Discord ou Matrix que abre um novo chat para cada execução (`chat_mode=per_run`) também faz o bot postar a resposta de cada execução no chat em que ela foi feita, para que a pessoa a leia onde a pediu. A execução inteira permanece em seu próprio chat do console.
+Uma rotina feita em um chat privado no Telegram, Slack, Mattermost, Teams, Google Chat, Discord, Matrix ou Zalo que abre um novo chat para cada execução (`chat_mode=per_run`) também faz o bot postar a resposta de cada execução no chat em que ela foi feita, para que a pessoa a leia onde a pediu. A execução inteira permanece em seu próprio chat do console.
 
 O envio de rotina em chat privado tem uma tentativa durável. Se o worker para ou a plataforma não confirma aceitação, ele é marcado indisponível, em vez de enviado automaticamente de novo; a resposta completa permanece no console. Isso favorece evitar mensagens duplicadas em vez de repetir um envio incerto.
 
@@ -2630,7 +2633,7 @@ e seu formulário de comentário, `/help` e os outros comandos, o convite de ví
 resposta a uma resposta vazia, e o que a mensagem diz enquanto o agente trabalha
 ("Searching the web…", "Preparing the answer…", "is thinking…" do Slack,
 "On it." do Discord) — segue o idioma que o membro vinculado escolheu para o
-console. Francês é traduzido; uma frase ainda não traduzida permanece em inglês. Um
+console. Francês, búlgaro, italiano e romeno são traduzidos; uma frase ainda não traduzida permanece em inglês. Um
 remetente que ninguém vinculou recebe inglês, exceto no Discord, onde o formulário de classificação
 segue o idioma do cliente Discord do pressionador. O menu de comandos do Telegram e o
 pacote do app Teams são definidos uma vez por bot e permanecem em inglês.
@@ -3683,6 +3686,56 @@ nem vínculo de agente. O registro de webhook continua sendo uma ação explíci
 `channel-webhook-register`; nenhuma permissão do macOS nem configuração da Private API
 é alterada.
 
+
+## Zalo { #zalo }
+
+Um bot Zalo funciona na [Zalo Bot Platform](https://bot.zapps.me/docs/) oficial
+e responde em chats um a um. O Zalo marca chats em grupo como beta, então uma
+mensagem de um grupo é ignorada.
+
+1. No app Zalo, abra a conta oficial **Zalo Bot Manager** e escolha
+   **Tạo bot** (criar bot). O nome do bot precisa começar com `Bot`. O Zalo
+   envia o token dele para você no Zalo.
+2. Registre o bot: **Canais → Adicionar canal**, plataforma **Zalo**, e cole o
+   token. Ele é selado no cofre.
+3. Publique o agente e vincule-o ao bot em **Canais → Bind agent** ou na aba
+   **Disponibilidade** do agente.
+4. Edite o canal e escolha **Register Zalo webhook** (registrar webhook do
+   Zalo). De um terminal,
+   `uv run agenticos cmd channel-webhook-register --bot-id <uuid>` faz o mesmo.
+
+**Registre de novo depois de mudar o token.** Um token novo substitui o
+segredo do webhook, então o bot ao qual o token antigo pertencia não pode mais
+entregar mensagens.
+
+O Zalo testa o endereço assim que ele é registrado, e o console mostra o motivo
+quando ele falha. O Zalo chama `/api/v1/zalo/{bot_id}/webhook` na origem em
+`PUBLIC_BASE_URL` com um user agent `Java/<version>`: um firewall ou CDN que o
+bloqueia (`webhook.http.403`) precisa deixá-lo passar. Toda requisição carrega
+o segredo do próprio bot em `X-Bot-Api-Secret-Token`, que é verificado antes de
+o corpo ser lido.
+
+**Quem está falando** é o ID de usuário Zalo do remetente. Para usar o bot como
+um membro do AgenticOS, envie `/link` e confirme no console.
+
+**Como as respostas se parecem.** O Zalo não pode editar uma mensagem enviada,
+então o bot mostra que está digitando e depois responde por inteiro. Uma
+resposta acima de 2.000 caracteres é dividida. Negrito, itálico, títulos,
+listas e citações são desenhados; uma tabela vira linhas simples, e um link é
+escrito por extenso.
+
+**Aprovações e perguntas são numeradas.** O Zalo não tem botões: responda só
+com o número mostrado.
+
+**Arquivos.** O agente lê as fotos, arquivos e mensagens de voz que alguém
+envia, até o limite de upload; figurinhas são ignoradas. Ele envia fotos de
+até 10 MB, e documentos comuns, arquivos compactados, imagens, áudio e vídeo
+de até 50 MB.
+
+**Os limites são do Zalo.** O plano dele limita as mensagens que um bot envia
+todo mês e as pessoas que ele atende, e cada parte de uma resposta dividida,
+arquivo e prompt conta. Quando a cota é esgotada, o Zalo recusa a resposta; ela
+permanece no console.
 
 ## Histórico mais antigo e prévias autenticadas { #history-pages-and-live-views }
 

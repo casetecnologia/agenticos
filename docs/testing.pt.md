@@ -1,5 +1,5 @@
 ---
-source_sha: "c4eb6f6f1e15"
+source_sha: "6cdeb95c4828"
 ---
 
 # Testes { #testing }
@@ -666,9 +666,12 @@ A suíte de backend executa em quatro jobs isolados, cada um com o seu próprio 
 Redis e armazenamento de objetos. O particionador atribui cada arquivo de teste completo uma vez
 e equilibra os fragmentos usando durações por arquivo do JUnit.
 Cada fragmento mantém até quatro workers pytest e coleta cobertura sem um
-limiar de suíte parcial. O job obrigatório `test` recusa qualquer
-fragmento malsucedido e dados de cobertura ausentes, extras, vazios ou corrompidos, depois mescla
-todos os quatro relatórios e aplica a **trava inalterada de cobertura de 100% da plataforma**.
+limiar de suíte parcial. Seus workers pegam um teste de cada vez
+(`--maxschedchunk 1`), de modo que um arquivo de testes lentos se espalha por todos os quatro.
+
+O job obrigatório `test` recusa qualquer fragmento malsucedido e dados de cobertura ausentes, extras, vazios
+ou corrompidos, depois mescla todos os quatro relatórios e aplica a inalterada
+**trava de cobertura de 100% da plataforma**.
 Caminhos de cobertura são relativos para que dados de checkouts separados possam ser combinados.
 
 Para arquivos sem tempos, o particionador multiplica o tamanho atual do arquivo pelos

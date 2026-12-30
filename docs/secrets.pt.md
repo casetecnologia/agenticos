@@ -1,5 +1,5 @@
 ---
-source_sha: "de335be72656"
+source_sha: "7c57512a4dc5"
 ---
 
 # Segredos e o cofre (vault) { #secrets-and-the-vault }
@@ -111,7 +111,7 @@ o tipo decide quais campos existem.
 | `git_token` | Um token de acesso para git sobre HTTPS, e o único host para o qual ele pode ser enviado |
 | `entra_app` | O ID de tenant, ID de cliente e segredo de cliente de um registro de aplicativo do Microsoft Entra |
 | `dropbox_app` | A chave e o segredo de um aplicativo Dropbox, e o token de atualização que uma conta Dropbox concedeu a ele |
-| `http_credential` | Um token que a etapa HTTP de um fluxo de trabalho (workflow) envia, um nome de usuário opcional, e as origens para as quais ele pode ser enviado |
+| `http_credential` | Um token para etapas HTTP de fluxo de trabalho e arquivos HTTP, nome de usuário opcional e origens permitidas |
 | `webhook_credentials` | Nome de usuário e senha somente de escrita para Basic Auth de webhook de entrada, sem dica de valor; não é uma credencial HTTP de saída |
 | `smtp_account` | Host SMTP, porta, modo TLS, remetente e credenciais de login, selados juntos para e-mail de fluxo de trabalho |
 | `microsoft_oauth_app` | Os mesmos três campos, para um registro de aplicativo pelo qual as pessoas entram |
@@ -305,7 +305,7 @@ endpoint — precisa de `secrets:view` naquela chave, e um endpoint próprio dev
 inclusive um diante de um gateway. Apenas um perfil salvo sem chave de propósito
 continua executando sem uma ([Um perfil sem chave](models.md#a-profile-without-a-key)).
 
-**Conexões de serviço.** Uma conexão de embedding do estilo compatível com OpenAI pode indicar uma chave do cofre, uma chave de API cuja finalidade é `openai_compatible`. Apenas uma conexão de propriedade da organização pode deter uma; uma conexão de toda a implantação não tem chave. Vincular uma chave é emprestá-la, como para um perfil de modelo: escolhê-la, na criação e em cada mudança de chave, precisa de `secrets:view` naquela chave. Uma chave excluída deixa a conexão recusando pelo nome em vez de enviar requisições sem ela, e o valor da chave nunca está na linha da conexão, em suas respostas de API ou em suas entradas de auditoria. Rotacionar o valor no local não testa a conexão de novo.
+**Conexões de serviço.** Uma conexão de embedding ou de fala do estilo compatível com OpenAI pode indicar uma chave do cofre, uma chave de API cuja finalidade é `openai_compatible`. Apenas uma conexão de propriedade da organização pode deter uma; uma conexão de toda a implantação não tem chave. Vincular uma chave é emprestá-la, como para um perfil de modelo: escolhê-la, na criação e em cada mudança de chave, precisa de `secrets:view` naquela chave. Uma chave excluída deixa a conexão recusando pelo nome em vez de enviar requisições sem ela, e o valor da chave nunca está na linha da conexão, em suas respostas de API ou em suas entradas de auditoria. Rotacionar o valor no local não testa a conexão de novo.
 
 **Fala para texto.** Uma chave de API cuja finalidade é o provedor, nomeada por id
 ao lado do provedor e do modelo onde quer que a fala para texto seja configurada: o
