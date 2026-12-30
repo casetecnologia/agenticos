@@ -1,6 +1,6 @@
 # AgenticOS em pt-BR — build SÓ em português do fork NÃO OFICIAL
-# RoneyAtCase/agenticos (CASE Tecnologia), publicado na raiz do GitHub Pages:
-# https://roneyatcase.github.io/agenticos/
+# casetecnologia/agenticos (CASE Tecnologia), publicado na raiz do GitHub Pages:
+# https://casetecnologia.github.io/agenticos/
 #
 # Não confundir com o mkdocs.yml upstream (vstorm-co/agenticos), que continua
 # intocado neste fork e publica o site oficial multilíngue. Este arquivo é
@@ -12,9 +12,9 @@
 # Locale: conteúdo pt-BR ocupando o locale `pt` (como o console do produto).
 site_name: AgenticOS
 site_description: Plataforma de agentes de IA de código aberto, hospedada na própria infraestrutura, para os colegas de IA da sua empresa.
-site_url: https://roneyatcase.github.io/agenticos/
-repo_url: https://github.com/RoneyAtCase/agenticos
-repo_name: RoneyAtCase/agenticos
+site_url: https://casetecnologia.github.io/agenticos/
+repo_url: https://github.com/casetecnologia/agenticos
+repo_name: casetecnologia/agenticos
 docs_dir: _pt_src/docs
 site_dir: _pt_site
 copyright: "Tradução pt-BR não oficial mantida pela CASE Tecnologia · AgenticOS © Vstorm, Apache-2.0 — em divergência, vale o original em inglês"
